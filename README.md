@@ -1,12 +1,13 @@
-# Portfólio de João Victor (devjotta)
+# Portfólio de João Victor
 
-Site pessoal com os projetos e demonstrações para testar no navegador.
+Site pessoal com quatro projetos em versões reduzidas, para testar no navegador.
 
-- **Monitor de viagens:** demonstração completa, com mapa, alerta no celular e painel.
-- **Gestão para restaurante e pesqueiro:** em desenvolvimento, a demonstração vem na próxima etapa.
-- **Balloon Tanks:** em construção, na Unity.
+- **Monitor de viagens:** calcula a rota, avisa quando a viagem é longa e mostra o retorno livre.
+- **Gestão para restaurante:** pedido pela mesa, cozinha, bar e caixa.
+- **Studio de conteúdo:** revisão e agendamento de publicações.
+- **Balloon Tanks:** jogo em construção na Unity.
 
-As demonstrações usam somente dados inventados e rodam no navegador, sem ligação com os sistemas reais.
+Todos os dados são inventados. As demonstrações não têm ligação com os sistemas reais.
 
 ## Tecnologias
 

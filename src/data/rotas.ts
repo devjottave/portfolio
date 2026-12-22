@@ -2,7 +2,6 @@ import { CIDADES, type Cidade } from "./mapa";
 
 export const cidade = (nome: string): Cidade => CIDADES.find((c) => c.nome === nome) ?? CIDADES[0];
 
-/** Distância em linha reta (haversine) mais 30%, uma aproximação do caminho por estrada. */
 export function distanciaKm(a: Cidade, b: Cidade): number {
   const rad = (g: number) => (g * Math.PI) / 180;
   const h =
@@ -11,7 +10,6 @@ export function distanciaKm(a: Cidade, b: Cidade): number {
   return Math.round(2 * 6371 * Math.asin(Math.sqrt(h)) * 1.3);
 }
 
-/** Ponto de controle que curva a rota para um dos lados. */
 function controle(a: Cidade, b: Cidade) {
   return { x: (a.x + b.x) / 2 - (b.y - a.y) * 0.18, y: (a.y + b.y) / 2 + (b.x - a.x) * 0.18 };
 }

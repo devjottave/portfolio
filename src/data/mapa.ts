@@ -1,4 +1,3 @@
-// Contorno de Santa Catarina simplificado e cidades com coordenadas reais.
 export const MAPA = { largura: 1000, altura: 710 } as const;
 
 export const CONTORNO_SC =

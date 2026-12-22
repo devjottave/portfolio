@@ -5,7 +5,7 @@ import "@fontsource/poppins/600.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "João Victor, desenvolvimento e automação",
+  title: "João Victor, sistemas e automação",
   description:
     "Portfólio de João Victor Peters Rodrigues: sistemas internos e automações, com demonstrações para testar no navegador.",
   openGraph: { locale: "pt_BR", type: "website" },
