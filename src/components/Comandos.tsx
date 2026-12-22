@@ -12,15 +12,12 @@ export function Comandos() {
   const [busca, setBusca] = useState("");
   const [marcado, setMarcado] = useState(0);
 
-  const projeto = (id: string) => () => {
-    dispatchEvent(new CustomEvent("abrir-projeto", { detail: id }));
-    irPara("projetos");
-  };
+  const projeto = (id: string) => () => dispatchEvent(new CustomEvent("abrir-projeto", { detail: id }));
   const lista: Comando[] = [
     { nome: "Monitor de viagens", dica: "Projeto", fazer: projeto("monitor") },
     { nome: "Gestão para restaurante", dica: "Projeto", fazer: projeto("gestao") },
     { nome: "Studio de conteúdo", dica: "Projeto", fazer: projeto("studio") },
-    { nome: "Balloon Tanks", dica: "Projeto", fazer: projeto("jogo") },
+    { nome: "Tanktoons", dica: "Projeto", fazer: projeto("jogo") },
     { nome: "Sobre mim", dica: "Seção", fazer: () => irPara("sobre") },
     { nome: "Contato", dica: "Seção", fazer: () => irPara("contato") },
     { nome: "GitHub", dica: "Link", fazer: () => abrirSite("https://github.com/devjottave") },

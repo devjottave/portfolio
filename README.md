@@ -5,13 +5,13 @@ Site pessoal com um editor ao vivo na abertura e quatro projetos em versões red
 - **Monitor de viagens:** calcula a rota, avisa quando a viagem é longa e mostra o retorno livre.
 - **Gestão para restaurante:** pedido pela mesa, cozinha, bar e caixa.
 - **Studio de conteúdo:** revisão e agendamento de publicações.
-- **Balloon Tanks:** jogo em construção na Unity.
+- **Tanktoons:** jogo em construção na Unity, com o tanque inicial em 3D para dirigir e atirar.
 
 Todos os dados são inventados. As demonstrações não têm ligação com os sistemas reais.
 
 ## Tecnologias
 
-Next.js, React, TypeScript, Motion e CSS.
+Next.js, React, TypeScript, Three.js, Motion e CSS.
 
 ## Rodar no computador
 

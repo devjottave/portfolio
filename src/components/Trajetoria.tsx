@@ -12,7 +12,7 @@ const PASSOS = [
   { ano: "2026", titulo: "Operação", texto: "Rotas e atendimentos numa empresa de guincho. Aqui nasceu o monitor de viagens." },
   { ano: "2027", titulo: "Formatura", texto: "Conclusão prevista para o primeiro semestre.", ramo: true },
 ];
-const ALTURA = 92;
+const ALTURA = 102;
 const y = (i: number) => 14 + i * ALTURA;
 const TRONCO = `M14 ${y(0)}V${y(6)}`;
 const RAMO = `M14 ${y(2) + 20}C14 ${y(3) - 26} 42 ${y(3) - 40} 42 ${y(3)}V${y(6)}`;

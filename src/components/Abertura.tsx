@@ -1,11 +1,12 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CIDADES } from "@/data/mapa";
 import { cidade, distanciaKm } from "@/data/rotas";
-import { MapaVivo } from "./MapaVivo";
+import { Mapa3D } from "./Mapa3D";
 
+const TITULO = ["Transformo", "trabalho", "manual", "em", "software."];
 const LIMITES = [50, 100, 200, 300, 400];
 
 function Linha({ n, children }: { n: number; children?: ReactNode }) {
@@ -14,6 +15,7 @@ function Linha({ n, children }: { n: number; children?: ReactNode }) {
 
 export function Abertura() {
   const parado = useReducedMotion();
+  const palco = useRef<HTMLDivElement>(null);
   const [de, setDe] = useState("Mafra");
   const [para, setPara] = useState("Florianópolis");
   const [limite, setLimite] = useState(100);
@@ -32,9 +34,14 @@ export function Abertura() {
 
   return (
     <section className="abertura" id="inicio">
+      <Mapa3D a={a} b={b} alerta={longa} palco={palco} />
       <div className="faixa">
         <div className="abertura-texto">
-          <h1>Transformo trabalho manual em software.</h1>
+          <h1 aria-label={TITULO.join(" ")}>
+            {TITULO.map((palavra, i) => (
+              <span className="palavra" key={palavra} aria-hidden="true"><span style={{ "--n": i } as CSSProperties}>{palavra}</span></span>
+            ))}
+          </h1>
           <p>
             Sou João Victor, desenvolvedor e estudante de Análise e Desenvolvimento de Sistemas na PUCPR. Crio sistemas
             web, automações e integrações para problemas que vejo de perto.
@@ -46,7 +53,7 @@ export function Abertura() {
         </div>
 
         <div className="ao-vivo">
-          <MapaVivo a={a} b={b} alerta={longa} />
+          <div className="palco" ref={palco} />
           <div className="janela editor">
             <div className="janela-topo"><span>monitor.ts</span><span className="dica">Mude os valores sublinhados</span></div>
             <div className="codigo digitando">

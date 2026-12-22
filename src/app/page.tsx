@@ -1,11 +1,12 @@
 import { Abertura } from "@/components/Abertura";
 import { Brilho } from "@/components/Brilho";
+import { Letreiro } from "@/components/Letreiro";
 import { Projetos } from "@/components/Projetos";
 import { Topo } from "@/components/Topo";
 import { Trajetoria } from "@/components/Trajetoria";
 
 const CONHECIMENTOS = [
-  ["Desenvolvimento", "TypeScript, JavaScript, HTML, CSS, C#, React e Next.js"],
+  ["Desenvolvimento", "TypeScript, JavaScript, HTML, CSS, C#, React, Next.js e Three.js"],
   ["Dados", "SQL e Supabase"],
   ["Automação", "Extensões de navegador, monitoramento e alertas"],
   ["Design", "Photoshop, Illustrator e After Effects"],
@@ -40,7 +41,7 @@ export default function Pagina() {
       </main>
       <footer className="contato" id="contato">
         <div className="faixa surgir">
-          <h2>Vamos construir alguma coisa?</h2>
+          <h2>Vamos construir juntos?</h2>
           <p>Procuro uma vaga em TI e também aceito projetos de sites e sistemas.</p>
           <div className="botoes">
             <a className="botao claro" href="mailto:joao_vp_rodrigues@outlook.com">Enviar e-mail</a>
@@ -49,6 +50,7 @@ export default function Pagina() {
           </div>
           <p className="endereco">joao_vp_rodrigues@outlook.com</p>
         </div>
+        <div className="faixa"><Letreiro /></div>
       </footer>
     </>
   );
