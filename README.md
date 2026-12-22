@@ -19,8 +19,4 @@ npm install
 npm run dev
 ```
 
-Depois, abra http://localhost:3000.
-
-## Publicar
-
-Na Vercel, importe este repositório e clique em Deploy. Não precisa de banco de dados nem de variáveis de ambiente.
+Depois, abrir http://localhost:3000.
