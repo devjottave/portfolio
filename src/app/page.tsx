@@ -1,4 +1,6 @@
-import { Inicio } from "@/components/Inicio";
+import { Abertura } from "@/components/Abertura";
+import { Brilho } from "@/components/Brilho";
+import { Projetos } from "@/components/Projetos";
 import { Topo } from "@/components/Topo";
 import { Trajetoria } from "@/components/Trajetoria";
 
@@ -13,16 +15,18 @@ export default function Pagina() {
   return (
     <>
       <a className="pular" href="#projetos">Pular para os projetos</a>
+      <Brilho />
       <Topo />
       <main>
-        <Inicio />
+        <Abertura />
+        <Projetos />
         <section className="sobre" id="sobre">
           <div className="faixa dupla">
             <div className="fixo surgir">
-              <h2>Conheço a rotina de quem usa</h2>
+              <h2>Programo perto do problema</h2>
               <p>
-                Sou de Mafra, Santa Catarina. Antes de programar, passei por chão de fábrica, balcão, estoque e
-                escritório. Por isso começo cada projeto olhando o trabalho acontecer, e não pela tela.
+                Sou de Mafra, Santa Catarina. Já trabalhei com qualidade, atendimento, estoque e operação, e uso essa
+                vivência para entender o processo antes de escrever a primeira linha de código.
               </p>
               <dl className="conhecimentos">
                 {CONHECIMENTOS.map(([nome, itens]) => (
@@ -36,7 +40,7 @@ export default function Pagina() {
       </main>
       <footer className="contato" id="contato">
         <div className="faixa surgir">
-          <h2>Tem uma rotina tomando tempo demais?</h2>
+          <h2>Vamos construir alguma coisa?</h2>
           <p>Procuro uma vaga em TI e também aceito projetos de sites e sistemas.</p>
           <div className="botoes">
             <a className="botao claro" href="mailto:joao_vp_rodrigues@outlook.com">Enviar e-mail</a>

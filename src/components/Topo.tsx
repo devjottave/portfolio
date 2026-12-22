@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { Comandos } from "./Comandos";
 
 const LINKS = [
   { id: "projetos", nome: "Projetos" },
@@ -26,7 +27,7 @@ export function Topo() {
 
   return (
     <header className="topo">
-      <a href="#inicio" className="marca">João Victor</a>
+      <a href="#inicio" className="marca" aria-label="dev.jotta, início">dev<b>.jotta</b></a>
       <nav aria-label="Seções">
         {LINKS.map((l) => (
           <a key={l.id} href={`#${l.id}`} aria-current={ativo === l.id ? "true" : undefined}>
@@ -35,6 +36,7 @@ export function Topo() {
           </a>
         ))}
       </nav>
+      <Comandos />
     </header>
   );
 }

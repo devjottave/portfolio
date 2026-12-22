@@ -89,8 +89,8 @@ export function Gestao() {
                     key={c.id}
                     layout={!parado}
                     className="cartao"
-                    initial={parado ? false : { y: -40, opacity: 0, rotate: -3 }}
-                    animate={{ y: 0, opacity: 1, rotate: 0 }}
+                    initial={parado ? false : { y: -24, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
                     exit={parado ? { opacity: 0 } : { x: 80, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 240, damping: 22 }}
                   >
@@ -124,7 +124,7 @@ export function Gestao() {
               </select>
             </label>
             <p className="total"><strong>{reais(total)}</strong>{pessoas > 1 && <span>{reais(total / pessoas)} para cada um</span>}</p>
-            {paga ? <p className="carimbo">Conta paga</p> : (
+            {paga ? <p className="etiqueta">Conta paga</p> : (
               <button type="button" className="botao cheio" disabled={pendentes > 0} onClick={() => setPaga(true)}>
                 {pendentes ? "Aguardando entrega" : "Fechar a conta"}
               </button>

@@ -1,115 +1,82 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useState, type CSSProperties, type ReactNode } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { CIDADES } from "@/data/mapa";
+import { cidade, distanciaKm } from "@/data/rotas";
+import { MapaVivo } from "./MapaVivo";
 
-type Papel = { grupo: 0 | 1 | 2; titulo: string; texto: string; x: number; y: number; giro: number };
+const LIMITES = [50, 100, 200, 300, 400];
 
-const GRUPOS = [
-  { nome: "Viagens", projeto: "monitor" },
-  { nome: "Pedidos", projeto: "gestao" },
-  { nome: "Publicações", projeto: "studio" },
-];
+function Linha({ n, children }: { n: number; children?: ReactNode }) {
+  return <span className="linha" style={{ "--n": n } as CSSProperties}><span>{children}</span></span>;
+}
 
-const PAPEIS: Papel[] = [
-  { grupo: 0, titulo: "Frota 014", texto: "Mafra, Chapecó", x: 40, y: 3, giro: -9 },
-  { grupo: 1, titulo: "Mesa 12", texto: "2 tilápias, 1 suco", x: 4, y: 10, giro: 7 },
-  { grupo: 2, titulo: "Terça", texto: "falta a legenda", x: 67, y: 9, giro: 11 },
-  { grupo: 1, titulo: "Mesa 7", texto: "fechar a conta", x: 24, y: 26, giro: -13 },
-  { grupo: 0, titulo: "Frota 027", texto: "volta vazio?", x: 56, y: 28, giro: 6 },
-  { grupo: 2, titulo: "Ideia", texto: "atalhos do Git", x: 1, y: 40, giro: -6 },
-  { grupo: 0, titulo: "Conferir", texto: "viagens de hoje", x: 68, y: 46, giro: -12 },
-  { grupo: 1, titulo: "Estoque", texto: "batata acabando", x: 36, y: 48, giro: 10 },
-  { grupo: 2, titulo: "18h", texto: "não esquecer", x: 11, y: 61, giro: 13 },
-  { grupo: 1, titulo: "Bar", texto: "3 sucos, mesa 4", x: 62, y: 68, giro: 8 },
-  { grupo: 0, titulo: "Ligar", texto: "motorista da 031", x: 33, y: 73, giro: -7 },
-  { grupo: 2, titulo: "Imagem", texto: "refazer a capa", x: 1, y: 80, giro: -11 },
-];
-
-const linha = (indice: number) => PAPEIS.slice(0, indice).filter((p) => p.grupo === PAPEIS[indice].grupo).length;
-
-export function Abertura({ abrir }: { abrir: (projeto: string) => void }) {
+export function Abertura() {
   const parado = useReducedMotion();
-  const [emOrdem, setEmOrdem] = useState(false);
-  const mesa = useRef<HTMLDivElement>(null);
-  const mexeu = useRef(false);
+  const [de, setDe] = useState("Mafra");
+  const [para, setPara] = useState("Florianópolis");
+  const [limite, setLimite] = useState(100);
+  const a = cidade(de);
+  const b = cidade(para);
+  const km = distanciaKm(a, b);
+  const longa = km >= limite;
 
-  useEffect(() => {
-    let espera: ReturnType<typeof setTimeout>;
-    const observador = new IntersectionObserver(([item]) => {
-      if (!item.isIntersecting) return;
-      observador.disconnect();
-      espera = setTimeout(() => !mexeu.current && setEmOrdem(true), 2200);
-    }, { threshold: 0.6 });
-    if (mesa.current) observador.observe(mesa.current);
-    return () => { observador.disconnect(); clearTimeout(espera); };
-  }, []);
-
-  function alternar() {
-    mexeu.current = true;
-    setEmOrdem((v) => !v);
-  }
+  const escolher = (nome: string, valor: string, mudar: (v: string) => void) => (
+    <span className="valor c-texto" data-valor={`"${valor}"`}>
+      <select aria-label={nome} value={valor} onChange={(e) => mudar(e.target.value)}>
+        {CIDADES.map((c) => <option key={c.nome}>{c.nome}</option>)}
+      </select>
+    </span>
+  );
 
   return (
     <section className="abertura" id="inicio">
       <div className="faixa">
         <div className="abertura-texto">
-          <h1>Transformo rotina bagunçada em sistema que funciona.</h1>
+          <h1>Transformo trabalho manual em software.</h1>
           <p>
-            Sou João Victor, estudante de Análise e Desenvolvimento de Sistemas na PUCPR. Observo como as pessoas
-            trabalham, encontro o que toma tempo e crio a ferramenta que resolve.
+            Sou João Victor, desenvolvedor e estudante de Análise e Desenvolvimento de Sistemas na PUCPR. Crio sistemas
+            web, automações e integrações para problemas que vejo de perto.
           </p>
           <div className="botoes">
-            <a className="botao cheio" href="#projetos">Testar os projetos</a>
-            <a className="botao" href="#contato">Falar comigo</a>
+            <a className="botao cheio" href="#projetos">Ver projetos</a>
+            <a className="botao" href="#contato">Entrar em contato</a>
           </div>
         </div>
 
-        <div className="mesa-area">
-          <div className="mesa" ref={mesa}>
-            {GRUPOS.map((g, i) => (
-              <motion.button
-                key={g.nome}
-                type="button"
-                className={`gaveta cor-${i}`}
-                style={{ left: `${i * 34}%` }}
-                initial={false}
-                animate={{ opacity: emOrdem ? 1 : 0, scaleY: emOrdem ? 1 : 0.94 }}
-                transition={{ duration: parado ? 0 : 0.45, delay: emOrdem && !parado ? 0.25 : 0 }}
-                tabIndex={emOrdem ? 0 : -1}
-                aria-hidden={!emOrdem}
-                onClick={() => emOrdem && abrir(g.projeto)}
-              >
-                <b>{g.nome}</b>
-                <span>Abrir projeto</span>
-              </motion.button>
-            ))}
-            {PAPEIS.map((p, i) => (
-              <motion.div
-                key={p.titulo}
-                className={`papel cor-${p.grupo}`}
-                drag={!emOrdem}
-                dragConstraints={mesa}
-                dragElastic={0.12}
-                whileDrag={{ scale: 1.06, zIndex: 20 }}
-                onDragStart={() => { mexeu.current = true; }}
-                initial={false}
-                animate={
-                  emOrdem
-                    ? { left: `${p.grupo * 34 + 2}%`, top: `${15 + linha(i) * 17.5}%`, rotate: 0, x: 0, y: 0 }
-                    : { left: `${p.x}%`, top: `${p.y}%`, rotate: p.giro }
-                }
-                transition={parado ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 15, delay: i * 0.035 }}
-                style={{ left: `${p.x}%`, top: `${p.y}%`, rotate: p.giro, pointerEvents: emOrdem ? "none" : "auto" }}
-              >
-                <b>{p.titulo}</b>
-                <span>{p.texto}</span>
-              </motion.div>
-            ))}
-          </div>
-          <div className="mesa-rodape">
-            <p>{emOrdem ? "Cada coisa no seu lugar. Toque numa coluna para abrir o projeto." : "Arraste os papéis ou deixe o sistema organizar."}</p>
-            <button type="button" className="botao pequeno" onClick={alternar}>{emOrdem ? "Bagunçar" : "Organizar"}</button>
+        <div className="ao-vivo">
+          <MapaVivo a={a} b={b} alerta={longa} />
+          <div className="janela editor">
+            <div className="janela-topo"><span>monitor.ts</span><span className="dica">Mude os valores sublinhados</span></div>
+            <div className="codigo digitando">
+              <Linha n={0}><i className="c-chave">const</i> origem = {escolher("Origem", de, setDe)};</Linha>
+              <Linha n={1}><i className="c-chave">const</i> destino = {escolher("Destino", para, setPara)};</Linha>
+              <Linha n={2}><i className="c-chave">const</i> limite ={" "}
+                <span className="valor c-numero" data-valor={limite}>
+                  <select aria-label="Limite em quilômetros" value={limite} onChange={(e) => setLimite(Number(e.target.value))}>
+                    {LIMITES.map((l) => <option key={l}>{l}</option>)}
+                  </select>
+                </span>;
+              </Linha>
+              <Linha n={3} />
+              <Linha n={4}><i className="c-chave">const</i> km = <i className="c-funcao">calcularRota</i>(origem, destino);</Linha>
+              <Linha n={5}><i className="c-chave">if</i> (km &gt;= limite) <i className="c-funcao">avisar</i>(<i className="c-texto">{"`Viagem longa: ${km} km`"}</i>);</Linha>
+            </div>
+            <div className="saida" role="status">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={`${km}-${longa}`}
+                  className={longa ? "aviso" : undefined}
+                  initial={parado ? false : { opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  {de === para ? "Escolha duas cidades diferentes" : longa ? `Viagem longa: ${km} km` : `${km} km, nenhum aviso`}
+                </motion.span>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

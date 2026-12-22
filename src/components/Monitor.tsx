@@ -124,8 +124,8 @@ export function Monitor() {
             <motion.article
               key={v.id}
               layout={!parado}
-              initial={parado ? false : { x: 60, opacity: 0, rotate: 4 }}
-              animate={{ x: 0, opacity: 1, rotate: 0 }}
+              initial={parado ? false : { x: 40, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ type: "spring", stiffness: 260, damping: 24 }}
               className="cartao"
@@ -138,7 +138,7 @@ export function Monitor() {
                   <button type="button" onClick={() => classificar(v.id, false)}>Ignorar</button>
                 </div>
               ) : (
-                <span className="carimbo">
+                <span className="etiqueta">
                   {!v.vale ? "Ignorada" : v.para === v.frota.base ? "Já terminou na base" : `Retorno livre para ${v.frota.base}`}
                 </span>
               )}

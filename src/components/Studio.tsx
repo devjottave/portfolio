@@ -30,6 +30,10 @@ export function Studio() {
   const post = POSTS[qual];
   const agendado = agenda[dia] === post.curto;
 
+  function aprovar() {
+    setAgenda((atual) => ({ ...atual, [dia]: post.curto }));
+  }
+
   function outro() {
     setQual((q) => (q + 1) % POSTS.length);
     setPagina(0);
@@ -64,7 +68,7 @@ export function Studio() {
         <h4>Revisar a publicação</h4>
         <p>{post.legenda}</p>
         <div className="botoes">
-          <button type="button" className="botao cheio" disabled={agendado} onClick={() => setAgenda((a) => ({ ...a, [dia]: post.curto }))}>
+          <button type="button" className="botao cheio" disabled={agendado} onClick={aprovar}>
             {agendado ? "Aprovado" : `Aprovar para ${DIAS[dia].toLowerCase()}`}
           </button>
           <button type="button" className="botao" onClick={outro}>Ver outro</button>
