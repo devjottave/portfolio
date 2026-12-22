@@ -3,17 +3,18 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { reais } from "@/data/formato";
+import { Icone, type NomeIcone } from "./Icones";
 
 type Setor = "Cozinha" | "Bar";
-type Item = { nome: string; plural: string; preco: number; setor: Setor };
+type Item = { icone: NomeIcone; nome: string; plural: string; preco: number; setor: Setor };
 type Linha = { item: Item; quantidade: number };
 type Comanda = { id: number; setor: Setor; linhas: Linha[]; pronta: boolean };
 
 const CARDAPIO: Item[] = [
-  { nome: "Porção de tilápia", plural: "porções de tilápia", preco: 58, setor: "Cozinha" },
-  { nome: "Batata frita", plural: "batatas fritas", preco: 32, setor: "Cozinha" },
-  { nome: "Suco de laranja", plural: "sucos de laranja", preco: 12, setor: "Bar" },
-  { nome: "Água com gás", plural: "águas com gás", preco: 6, setor: "Bar" },
+  { icone: "peixe", nome: "Porção de tilápia", plural: "porções de tilápia", preco: 58, setor: "Cozinha" },
+  { icone: "batata", nome: "Batata frita", plural: "batatas fritas", preco: 32, setor: "Cozinha" },
+  { icone: "suco", nome: "Suco de laranja", plural: "sucos de laranja", preco: 12, setor: "Bar" },
+  { icone: "agua", nome: "Água com gás", plural: "águas com gás", preco: 6, setor: "Bar" },
 ];
 const VAZIO = [0, 0, 0, 0];
 const descrever = (item: Item, q: number) => `${q} ${q === 1 ? item.nome.toLowerCase() : item.plural}`;
@@ -57,12 +58,14 @@ export function Gestao() {
 
   return (
     <div className="demo demo-gestao">
-      <div className="folha">
-        <h4>Celular do cliente, mesa 12</h4>
+      <div className="folha cliente">
+        <p className="mesa-nome">Mesa 12</p>
+        <h3>O que vai ser hoje?</h3>
         <ul className="cardapio">
           {CARDAPIO.map((item, i) => (
             <li key={item.nome}>
-              <div><b>{item.nome}</b><span>{reais(item.preco)}</span></div>
+              <span className="selo-icone"><Icone nome={item.icone} /></span>
+              <div className="prato"><b>{item.nome}</b><span>{reais(item.preco)}</span></div>
               <div className="contador">
                 <button type="button" aria-label={`Tirar ${item.nome}`} onClick={() => mudar(i, -1)} disabled={!carrinho[i]}>−</button>
                 <motion.span key={carrinho[i]} initial={parado ? false : { scale: 1.5 }} animate={{ scale: 1 }}>{carrinho[i]}</motion.span>
@@ -71,7 +74,7 @@ export function Gestao() {
             </li>
           ))}
         </ul>
-        <button type="button" className="botao cheio" disabled={!itens} onClick={enviar}>
+        <button type="button" className="botao cor" disabled={!itens} onClick={enviar}>
           {itens ? `Enviar pedido com ${itens} ${itens === 1 ? "item" : "itens"}` : "Escolha um item"}
         </button>
       </div>
@@ -81,8 +84,8 @@ export function Gestao() {
           const fila = comandas.filter((c) => c.setor === setor && !c.pronta);
           return (
             <div key={setor}>
-              <h4>{setor}</h4>
-              {!fila.length && <p className="vazio">{comandas.some((c) => c.setor === setor) ? "Tudo entregue." : "Aguardando pedidos."}</p>}
+              <h3>{setor}</h3>
+              {!fila.length && <p className="vazio curto">{comandas.some((c) => c.setor === setor) ? "Tudo entregue." : "Aguardando pedidos."}</p>}
               <AnimatePresence initial={false}>
                 {fila.slice(0, 3).map((c) => (
                   <motion.article
@@ -109,10 +112,10 @@ export function Gestao() {
 
       <div className="folha caixa">
         <div className="lista-topo">
-          <h4>Caixa</h4>
+          <h3>Conta da mesa 12</h3>
           <button type="button" className="ligacao" onClick={reiniciar}>Reiniciar</button>
         </div>
-        {subtotal === 0 ? <p className="vazio">A conta da mesa se monta sozinha a cada pedido.</p> : (
+        {subtotal === 0 ? <p className="vazio curto">A conta da mesa se monta sozinha a cada pedido.</p> : (
           <>
             <ul className="conta">
               {CARDAPIO.map((item, i) => conta[i] > 0 && <li key={item.nome}><span>{descrever(item, conta[i])}</span><span>{reais(conta[i] * item.preco)}</span></li>)}
@@ -125,7 +128,7 @@ export function Gestao() {
             </label>
             <p className="total"><strong>{reais(total)}</strong>{pessoas > 1 && <span>{reais(total / pessoas)} para cada um</span>}</p>
             {paga ? <p className="etiqueta">Conta paga</p> : (
-              <button type="button" className="botao cheio" disabled={pendentes > 0} onClick={() => setPaga(true)}>
+              <button type="button" className="botao cor" disabled={pendentes > 0} onClick={() => setPaga(true)}>
                 {pendentes ? "Aguardando entrega" : "Fechar a conta"}
               </button>
             )}

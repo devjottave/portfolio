@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType, type MouseEvent } from "react";
+import { useRef, useState, type ComponentType, type CSSProperties, type MouseEvent } from "react";
 import { CODIGO_GESTAO, CODIGO_MONITOR, CODIGO_STUDIO } from "@/data/codigos";
 import { Codigo } from "./Codigo";
 import { Gestao } from "./Gestao";
 import { Monitor } from "./Monitor";
-import { Particulas } from "./Particulas";
 import { Studio } from "./Studio";
 import { Tanktoons } from "./Tanktoons";
+import { VitrineGestao, VitrineJogo, VitrineMonitor, VitrineStudio } from "./Vitrines";
 
 type Projeto = {
   id: string; titulo: string; estado: string; antes: string; agora: string; rotuloAgora: string;
-  detalhe: string; tecnologias: string; nota: string; codigo?: string; Demo: ComponentType; chamada: string;
+  detalhe: string; tecnologias: string; nota: string; codigo?: string; Demo: ComponentType; Vitrine: ComponentType; chamada: string;
 };
 
 const PROJETOS: Projeto[] = [
@@ -24,6 +24,7 @@ const PROJETOS: Projeto[] = [
     nota: "Motoristas e viagens inventados. Distância em linha reta mais 30%; o sistema real calcula por estrada.",
     codigo: CODIGO_MONITOR,
     Demo: Monitor,
+    Vitrine: VitrineMonitor,
     chamada: "Avisa sozinho quando um caminhão vai longe e pode voltar com carga.",
   },
   {
@@ -35,6 +36,7 @@ const PROJETOS: Projeto[] = [
     nota: "Cardápio, mesa e preços inventados.",
     codigo: CODIGO_GESTAO,
     Demo: Gestao,
+    Vitrine: VitrineGestao,
     chamada: "Do pedido na mesa à conta fechada, sem papel.",
   },
   {
@@ -46,6 +48,7 @@ const PROJETOS: Projeto[] = [
     nota: "Publicações de exemplo.",
     codigo: CODIGO_STUDIO,
     Demo: Studio,
+    Vitrine: VitrineStudio,
     chamada: "Revisar, agendar e publicar no mesmo lugar.",
   },
   {
@@ -56,6 +59,7 @@ const PROJETOS: Projeto[] = [
     tecnologias: "C# e Unity 6 no jogo, Three.js nesta demonstração",
     nota: "Arena feita para o site com o tanque original do jogo.",
     Demo: Tanktoons,
+    Vitrine: VitrineJogo,
     chamada: "Batalha de tanques em estilo cartoon. Dirija o tanque inicial.",
   },
 ];
@@ -63,25 +67,13 @@ const PROJETOS: Projeto[] = [
 const SEM_MOVIMENTO = "(prefers-reduced-motion: reduce)";
 
 export function Projetos() {
-  const palco = useRef<HTMLDivElement>(null);
   const janela = useRef<HTMLDialogElement>(null);
   const origem = useRef("50% 50%");
-  const [cena, setCena] = useState(0);
   const [aberto, setAberto] = useState<string | null>(null);
   const [verCodigo, setVerCodigo] = useState(false);
   const indice = PROJETOS.findIndex((x) => x.id === aberto);
   const p = PROJETOS[indice];
   const seguinte = PROJETOS[(indice + 1) % PROJETOS.length];
-
-  useEffect(() => {
-    const cenas = [...(palco.current?.querySelectorAll<HTMLElement>("[data-cena]") ?? [])];
-    const observador = new IntersectionObserver(
-      (itens) => itens.forEach((i) => i.isIntersecting && setCena(Number((i.target as HTMLElement).dataset.cena))),
-      { rootMargin: "-50% 0px -49% 0px" },
-    );
-    cenas.forEach((c) => observador.observe(c));
-    return () => observador.disconnect();
-  }, []);
 
   function abrir(id: string, e?: MouseEvent) {
     setAberto(id);
@@ -107,46 +99,30 @@ export function Projetos() {
     janela.current?.scrollTo({ top: 0 });
   }
 
-  const abrirAtual = useRef(abrir);
-  useEffect(() => { abrirAtual.current = abrir; });
-  useEffect(() => {
-    const ouvir = (e: Event) => abrirAtual.current((e as CustomEvent<string>).detail);
-    addEventListener("abrir-projeto", ouvir);
-    return () => removeEventListener("abrir-projeto", ouvir);
-  }, []);
-
   return (
-    <div className={`palco cena-${cena}`} ref={palco}>
-      <div className="fundo"><Particulas cena={cena} /></div>
-      <section className="cena abertura" id="inicio" data-cena={0} data-ativa={cena === 0}>
-        <div className="faixa texto">
-          <h1><span className="oculto">dev.jotta. </span>Transformo trabalho manual em software.</h1>
-          <p>Sou João Victor, desenvolvedor e estudante de Análise e Desenvolvimento de Sistemas na PUCPR.</p>
-          <div className="botoes">
-            <a className="botao cheio" href="#projetos">Ver projetos</a>
-            <a className="botao" href="#contato">Entrar em contato</a>
-          </div>
-          <p className="dica"><span className="so-mouse">Passe o mouse na marca ou clique para espalhar</span><span className="so-toque">Toque na marca para espalhar</span></p>
-        </div>
-      </section>
-      <div id="projetos">
-        {PROJETOS.map((x, i) => (
-          <section key={x.id} id={x.id} className={`cena projeto ${x.id}`} data-cena={i + 1} data-ativa={cena === i + 1}>
-            <div className="faixa">
-              <div className="texto">
+    <section className="projetos" id="projetos">
+      <div className="faixa">
+        <header className="cabeca surgir">
+          <h2>Quatro projetos, todos para testar</h2>
+          <p>Cada um nasceu de um problema de verdade. Abra e use uma versão reduzida, com dados de exemplo.</p>
+        </header>
+        <div className="pilha">
+          {PROJETOS.map((x, i) => (
+            <article key={x.id} className={`vidro projeto ${x.id}`} style={{ "--i": i } as CSSProperties}>
+              <div className="projeto-texto">
                 <p className="estado">{x.estado}</p>
-                <h2>{x.titulo}</h2>
-                <p className="chamada">{x.chamada}</p>
-                <dl className="mudanca">
+                <h3>{x.titulo}</h3>
+                <p>{x.chamada}</p>
+                <dl>
                   <div><dt>Antes</dt><dd>{x.antes}</dd></div>
                   <div><dt>{x.rotuloAgora}</dt><dd>{x.agora}</dd></div>
                 </dl>
-                <button type="button" className="botao cheio" onClick={(e) => abrir(x.id, e)}>{x.id === "jogo" ? "Jogar agora" : "Testar agora"}</button>
-                <p className="tecnologias">{x.tecnologias}</p>
+                <button type="button" className="botao claro" onClick={(e) => abrir(x.id, e)}>{x.id === "jogo" ? "Jogar agora" : "Testar agora"}</button>
               </div>
-            </div>
-          </section>
-        ))}
+              <div className="projeto-visual" aria-hidden="true"><x.Vitrine /></div>
+            </article>
+          ))}
+        </div>
       </div>
 
       <dialog ref={janela} className={`painel ${p?.id ?? ""}`} aria-label={p?.titulo} onCancel={(e) => { e.preventDefault(); fechar(); }} onClose={() => setAberto(null)}>
@@ -178,6 +154,6 @@ export function Projetos() {
           </>
         )}
       </dialog>
-    </div>
+    </section>
   );
 }

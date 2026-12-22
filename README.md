@@ -1,6 +1,6 @@
 # Portfólio de João Victor
 
-Site pessoal com partículas que formam a marca e cada projeto, e quatro demonstrações para testar no navegador.
+Site pessoal com quatro projetos para testar no navegador.
 
 - **Monitor de viagens:** calcula a rota, avisa quando a viagem é longa e mostra o retorno livre.
 - **Gestão para restaurante:** pedido pela mesa, cozinha, bar e caixa.

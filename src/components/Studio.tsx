@@ -48,7 +48,8 @@ export function Studio() {
 
   return (
     <div className="demo demo-studio">
-      <div className="post">
+      <div className={`post tema-${qual}`}>
+        <span className="perfil"><i />dev.jotta</span>
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
             key={`${qual}-${pagina}`}
@@ -65,10 +66,10 @@ export function Studio() {
         </div>
       </div>
       <div className="folha revisar">
-        <h4>Revisar a publicação</h4>
+        <h3>Revisar a publicação</h3>
         <p>{post.legenda}</p>
         <div className="botoes">
-          <button type="button" className="botao cheio" disabled={agendado} onClick={aprovar}>
+          <button type="button" className="botao cor" disabled={agendado} onClick={aprovar}>
             {agendado ? "Aprovado" : `Aprovar para ${DIAS[dia].toLowerCase()}`}
           </button>
           <button type="button" className="botao" onClick={outro}>Ver outro</button>
@@ -76,7 +77,7 @@ export function Studio() {
       </div>
       <div className="folha semana">
         <div className="lista-topo">
-          <h4>Semana, sempre às 18h</h4>
+          <h3>Semana, sempre às 18h</h3>
           <button type="button" className="ligacao" onClick={reiniciar}>Reiniciar</button>
         </div>
         <div className="dias">
