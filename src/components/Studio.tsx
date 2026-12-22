@@ -2,40 +2,28 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { usePreferencias } from "./Preferencias";
 
-type Post = { titulo: string; curto: string; paginas: string[]; legenda: string };
-
-const POSTS: Post[] = [
-  {
-    titulo: "Comandos Git que salvam seu dia",
-    curto: "Dicas de Git",
-    paginas: ["Comandos Git que salvam seu dia", "git stash guarda o que você ainda não terminou", "git reset --soft HEAD~1 desfaz o último commit sem perder nada"],
-    legenda: "Aquele commit errado, a troca de branch no meio do trabalho. Separei o que resolve as situações mais chatas.",
-  },
-  {
-    titulo: "Seu CSS não precisa de tanta media query",
-    curto: "Dicas de CSS",
-    paginas: ["Seu CSS não precisa de tanta media query", "clamp() ajusta o tamanho entre um mínimo e um máximo", "auto-fit deixa a grade decidir quantas colunas cabem"],
-    legenda: "Duas funções que deixam o layout se adaptar sozinho, com menos código para manter.",
-  },
-];
-const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+type Agenda = Record<number, number>;
+const ANTIGO = -1;
 
 export function Studio() {
   const parado = useReducedMotion();
+  const { t } = usePreferencias();
+  const s = t.studio;
   const [qual, setQual] = useState(0);
   const [pagina, setPagina] = useState(0);
   const [dia, setDia] = useState(1);
-  const [agenda, setAgenda] = useState<Record<number, string>>({ 0: "Dicas de React" });
-  const post = POSTS[qual];
-  const agendado = agenda[dia] === post.curto;
+  const [agenda, setAgenda] = useState<Agenda>({ 0: ANTIGO });
+  const post = s.posts[qual];
+  const agendado = agenda[dia] === qual;
 
   function aprovar() {
-    setAgenda((atual) => ({ ...atual, [dia]: post.curto }));
+    setAgenda((atual) => ({ ...atual, [dia]: qual }));
   }
 
   function outro() {
-    setQual((q) => (q + 1) % POSTS.length);
+    setQual((q) => (q + 1) % s.posts.length);
     setPagina(0);
   }
 
@@ -43,7 +31,7 @@ export function Studio() {
     setQual(0);
     setPagina(0);
     setDia(1);
-    setAgenda({ 0: "Dicas de React" });
+    setAgenda({ 0: ANTIGO });
   }
 
   return (
@@ -62,29 +50,29 @@ export function Studio() {
           </motion.p>
         </AnimatePresence>
         <div className="paginas">
-          {post.paginas.map((p, i) => <button key={p} type="button" aria-label={`Página ${i + 1}`} aria-pressed={pagina === i} onClick={() => setPagina(i)} />)}
+          {post.paginas.map((p, i) => <button key={p} type="button" aria-label={`${s.pagina} ${i + 1}`} aria-pressed={pagina === i} onClick={() => setPagina(i)} />)}
         </div>
       </div>
       <div className="folha revisar">
-        <h3>Revisar a publicação</h3>
+        <h3>{s.revisar}</h3>
         <p>{post.legenda}</p>
         <div className="botoes">
           <button type="button" className="botao cor" disabled={agendado} onClick={aprovar}>
-            {agendado ? "Aprovado" : `Aprovar para ${DIAS[dia].toLowerCase()}`}
+            {agendado ? s.aprovado : `${s.aprovar} ${s.dias[dia].toLowerCase()}`}
           </button>
-          <button type="button" className="botao" onClick={outro}>Ver outro</button>
+          <button type="button" className="botao" onClick={outro}>{s.outro}</button>
         </div>
       </div>
       <div className="folha semana">
         <div className="lista-topo">
-          <h3>Semana, sempre às 18h</h3>
-          <button type="button" className="ligacao" onClick={reiniciar}>Reiniciar</button>
+          <h3>{s.semana}</h3>
+          <button type="button" className="ligacao" onClick={reiniciar}>{t.comum.reiniciar}</button>
         </div>
         <div className="dias">
-          {DIAS.map((d, i) => (
+          {s.dias.map((d, i) => (
             <button key={d} type="button" aria-pressed={dia === i} onClick={() => setDia(i)}>
               <b>{d}</b>
-              {agenda[i] ? <motion.span key={agenda[i]} initial={parado ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>{agenda[i]}</motion.span> : <span className="livre">Livre</span>}
+              {agenda[i] !== undefined ? <motion.span key={agenda[i]} initial={parado ? false : { scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>{agenda[i] === ANTIGO ? s.antigo : s.posts[agenda[i]].curto}</motion.span> : <span className="livre">{s.livre}</span>}
             </button>
           ))}
         </div>

@@ -4,23 +4,28 @@ import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { reais } from "@/data/formato";
 import { Icone, type NomeIcone } from "./Icones";
+import { usePreferencias } from "./Preferencias";
 
 type Setor = "Cozinha" | "Bar";
-type Item = { icone: NomeIcone; nome: string; plural: string; preco: number; setor: Setor };
+type Item = { icone: NomeIcone; posicao: number; preco: number; setor: Setor };
 type Linha = { item: Item; quantidade: number };
 type Comanda = { id: number; setor: Setor; linhas: Linha[]; pronta: boolean };
 
 const CARDAPIO: Item[] = [
-  { icone: "peixe", nome: "Porção de tilápia", plural: "porções de tilápia", preco: 58, setor: "Cozinha" },
-  { icone: "batata", nome: "Batata frita", plural: "batatas fritas", preco: 32, setor: "Cozinha" },
-  { icone: "suco", nome: "Suco de laranja", plural: "sucos de laranja", preco: 12, setor: "Bar" },
-  { icone: "agua", nome: "Água com gás", plural: "águas com gás", preco: 6, setor: "Bar" },
+  { icone: "peixe", posicao: 0, preco: 58, setor: "Cozinha" },
+  { icone: "batata", posicao: 1, preco: 32, setor: "Cozinha" },
+  { icone: "suco", posicao: 2, preco: 12, setor: "Bar" },
+  { icone: "agua", posicao: 3, preco: 6, setor: "Bar" },
 ];
 const VAZIO = [0, 0, 0, 0];
-const descrever = (item: Item, q: number) => `${q} ${q === 1 ? item.nome.toLowerCase() : item.plural}`;
 
 export function Gestao() {
   const parado = useReducedMotion();
+  const { t, idioma } = usePreferencias();
+  const g = t.gestao;
+  const nome = (item: Item) => g.cardapio[item.posicao][0];
+  const descrever = (item: Item, q: number) => `${q} ${q === 1 ? nome(item).toLowerCase() : g.cardapio[item.posicao][1]}`;
+  const dinheiro = (v: number) => reais(v, idioma);
   const [carrinho, setCarrinho] = useState([1, 0, 2, 0]);
   const [comandas, setComandas] = useState<Comanda[]>([]);
   const [conta, setConta] = useState(VAZIO);
@@ -59,23 +64,23 @@ export function Gestao() {
   return (
     <div className="demo demo-gestao">
       <div className="folha cliente">
-        <p className="mesa-nome">Mesa 12</p>
-        <h3>O que vai ser hoje?</h3>
+        <p className="mesa-nome">{g.mesa}</p>
+        <h3>{g.pergunta}</h3>
         <ul className="cardapio">
           {CARDAPIO.map((item, i) => (
-            <li key={item.nome}>
+            <li key={item.posicao}>
               <span className="selo-icone"><Icone nome={item.icone} /></span>
-              <div className="prato"><b>{item.nome}</b><span>{reais(item.preco)}</span></div>
+              <div className="prato"><b>{nome(item)}</b><span>{dinheiro(item.preco)}</span></div>
               <div className="contador">
-                <button type="button" aria-label={`Tirar ${item.nome}`} onClick={() => mudar(i, -1)} disabled={!carrinho[i]}>−</button>
+                <button type="button" aria-label={`${g.tirar} ${nome(item)}`} onClick={() => mudar(i, -1)} disabled={!carrinho[i]}>−</button>
                 <motion.span key={carrinho[i]} initial={parado ? false : { scale: 1.5 }} animate={{ scale: 1 }}>{carrinho[i]}</motion.span>
-                <button type="button" aria-label={`Adicionar ${item.nome}`} onClick={() => mudar(i, 1)}>+</button>
+                <button type="button" aria-label={`${g.adicionar} ${nome(item)}`} onClick={() => mudar(i, 1)}>+</button>
               </div>
             </li>
           ))}
         </ul>
         <button type="button" className="botao cor" disabled={!itens} onClick={enviar}>
-          {itens ? `Enviar pedido com ${itens} ${itens === 1 ? "item" : "itens"}` : "Escolha um item"}
+          {itens ? `${g.enviar} ${itens} ${itens === 1 ? g.item : g.itens}` : g.escolha}
         </button>
       </div>
 
@@ -84,8 +89,8 @@ export function Gestao() {
           const fila = comandas.filter((c) => c.setor === setor && !c.pronta);
           return (
             <div key={setor}>
-              <h3>{setor}</h3>
-              {!fila.length && <p className="vazio curto">{comandas.some((c) => c.setor === setor) ? "Tudo entregue." : "Aguardando pedidos."}</p>}
+              <h3>{g[setor]}</h3>
+              {!fila.length && <p className="vazio curto">{comandas.some((c) => c.setor === setor) ? g.entregue : g.aguardando}</p>}
               <AnimatePresence initial={false}>
                 {fila.slice(0, 3).map((c) => (
                   <motion.article
@@ -97,10 +102,10 @@ export function Gestao() {
                     exit={parado ? { opacity: 0 } : { x: 80, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 240, damping: 22 }}
                   >
-                    <b>Mesa 12</b>
-                    {c.linhas.map((l) => <span key={l.item.nome}>{descrever(l.item, l.quantidade)}</span>)}
+                    <b>{g.mesa}</b>
+                    {c.linhas.map((l) => <span key={l.item.posicao}>{descrever(l.item, l.quantidade)}</span>)}
                     <div className="escolha">
-                      <button type="button" onClick={() => setComandas((lista) => lista.map((x) => (x.id === c.id ? { ...x, pronta: true } : x)))}>Pronto</button>
+                      <button type="button" onClick={() => setComandas((lista) => lista.map((x) => (x.id === c.id ? { ...x, pronta: true } : x)))}>{g.pronto}</button>
                     </div>
                   </motion.article>
                 ))}
@@ -112,24 +117,24 @@ export function Gestao() {
 
       <div className="folha caixa">
         <div className="lista-topo">
-          <h3>Conta da mesa 12</h3>
-          <button type="button" className="ligacao" onClick={reiniciar}>Reiniciar</button>
+          <h3>{g.conta}</h3>
+          <button type="button" className="ligacao" onClick={reiniciar}>{t.comum.reiniciar}</button>
         </div>
-        {subtotal === 0 ? <p className="vazio curto">A conta da mesa se monta sozinha a cada pedido.</p> : (
+        {subtotal === 0 ? <p className="vazio curto">{g.contaVazia}</p> : (
           <>
             <ul className="conta">
-              {CARDAPIO.map((item, i) => conta[i] > 0 && <li key={item.nome}><span>{descrever(item, conta[i])}</span><span>{reais(conta[i] * item.preco)}</span></li>)}
+              {CARDAPIO.map((item, i) => conta[i] > 0 && <li key={item.posicao}><span>{descrever(item, conta[i])}</span><span>{dinheiro(conta[i] * item.preco)}</span></li>)}
             </ul>
-            <label className="marcar"><input id="taxa" type="checkbox" checked={taxa} disabled={paga} onChange={(e) => setTaxa(e.target.checked)} /> Taxa de serviço de 10%</label>
-            <label>Dividir por
+            <label className="marcar"><input id="taxa" type="checkbox" checked={taxa} disabled={paga} onChange={(e) => setTaxa(e.target.checked)} /> {g.taxa}</label>
+            <label>{g.dividir}
               <select id="pessoas" value={pessoas} disabled={paga} onChange={(e) => setPessoas(Number(e.target.value))}>
-                {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n} {n === 1 ? "pessoa" : "pessoas"}</option>)}
+                {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n} {n === 1 ? g.pessoa : g.pessoas}</option>)}
               </select>
             </label>
-            <p className="total"><strong>{reais(total)}</strong>{pessoas > 1 && <span>{reais(total / pessoas)} para cada um</span>}</p>
-            {paga ? <p className="etiqueta">Conta paga</p> : (
+            <p className="total"><strong>{dinheiro(total)}</strong>{pessoas > 1 && <span>{dinheiro(total / pessoas)} {g.cada}</span>}</p>
+            {paga ? <p className="etiqueta">{g.paga}</p> : (
               <button type="button" className="botao cor" disabled={pendentes > 0} onClick={() => setPaga(true)}>
-                {pendentes ? "Aguardando entrega" : "Fechar a conta"}
+                {pendentes ? g.espera : g.fechar}
               </button>
             )}
           </>

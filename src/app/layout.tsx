@@ -10,15 +10,18 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "dev.jotta, João Victor",
   description:
-    "Portfólio de João Victor Peters Rodrigues: sistemas internos e automações, com demonstrações para testar no navegador.",
+    "Portfólio de João Victor Peters Rodrigues: sistemas, automações e jogos, com demonstrações para testar no navegador.",
   openGraph: { locale: "pt_BR", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#05060a" };
+export const viewport: Viewport = { themeColor: "#0b0c0f" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" data-tema="escuro" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: 'try{if(localStorage.getItem("tema")==="claro")document.documentElement.dataset.tema="claro"}catch(e){}' }} />
+      </head>
       <body>{children}</body>
     </html>
   );

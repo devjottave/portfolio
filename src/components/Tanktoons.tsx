@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePreferencias } from "./Preferencias";
 import type { BufferGeometry, Material, Mesh, Object3D, Vector3 } from "three";
 
 const ALVOS: [number, number][] = [[1.9, 0.5], [-2, 0.3], [1.2, -1.9], [-1.4, -2], [2.7, -1.1]];
@@ -10,6 +11,8 @@ const TECLAS: Record<string, [number, number]> = {
 };
 
 export function Tanktoons() {
+  const { t } = usePreferencias();
+  const j = t.jogo;
   const area = useRef<HTMLDivElement>(null);
   const reiniciar = useRef<() => void>(() => {});
   const [acertos, setAcertos] = useState(0);
@@ -289,19 +292,19 @@ export function Tanktoons() {
   const fim = acertos === ALVOS.length;
   return (
     <div className="demo-jogo">
-      <div className="arena" ref={area} tabIndex={0} role="application" aria-label="Arena do Tanktoons. Use W, A, S e D para dirigir e clique para atirar.">
+      <div className="arena" ref={area} tabIndex={0} role="application" aria-label={j.arena}>
         {estado !== "pronto" && (
           <div className="espera">
-            <img src="/tanque.webp" alt="Tanque verde com estrela do Tanktoons" />
-            <p>{estado === "erro" ? "Seu navegador não conseguiu abrir a cena 3D." : "Carregando o tanque…"}</p>
+            <img src="/tanque.webp" alt={j.foto} />
+            <p>{estado === "erro" ? j.erro : j.carregando}</p>
           </div>
         )}
       </div>
       <div className="jogo-rodape">
-        <p role="status">{fim ? "Arena limpa. Bom de mira!" : `Caixotes: ${acertos} de ${ALVOS.length}`}</p>
-        <p className="so-mouse">W, A, S, D para dirigir, mouse para mirar, clique para atirar</p>
-        <p className="so-toque">Toque para mirar e atirar</p>
-        <button type="button" className="ligacao" onClick={() => reiniciar.current()}>Reiniciar</button>
+        <p role="status">{fim ? j.fim : `${j.caixotes}: ${acertos} ${j.de} ${ALVOS.length}`}</p>
+        <p className="so-mouse">{j.mouse}</p>
+        <p className="so-toque">{j.toque}</p>
+        <button type="button" className="ligacao" onClick={() => reiniciar.current()}>{t.comum.reiniciar}</button>
       </div>
     </div>
   );
