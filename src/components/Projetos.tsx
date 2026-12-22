@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ComponentType, type MouseEvent } from "react";
 import { CODIGO_GESTAO, CODIGO_MONITOR, CODIGO_STUDIO } from "@/data/codigos";
 import { Codigo } from "./Codigo";
 import { Gestao } from "./Gestao";
 import { Monitor } from "./Monitor";
-import { PreviaGestao, PreviaJogo, PreviaMonitor, PreviaStudio } from "./Previas";
+import { Particulas } from "./Particulas";
 import { Studio } from "./Studio";
 import { Tanktoons } from "./Tanktoons";
 
 type Projeto = {
   id: string; titulo: string; estado: string; antes: string; agora: string; rotuloAgora: string;
-  detalhe: string; tecnologias: string; nota: string; codigo?: string; Demo: ComponentType; previa: ReactNode; chamada: string;
+  detalhe: string; tecnologias: string; nota: string; codigo?: string; Demo: ComponentType; chamada: string;
 };
 
 const PROJETOS: Projeto[] = [
@@ -24,8 +24,7 @@ const PROJETOS: Projeto[] = [
     nota: "Motoristas e viagens inventados. Distância em linha reta mais 30%; o sistema real calcula por estrada.",
     codigo: CODIGO_MONITOR,
     Demo: Monitor,
-    previa: <PreviaMonitor />,
-    chamada: "Avisa sozinho quando um caminhão pode voltar com carga.",
+    chamada: "Avisa sozinho quando um caminhão vai longe e pode voltar com carga.",
   },
   {
     id: "gestao", titulo: "Gestão para restaurante", estado: "Em desenvolvimento",
@@ -36,7 +35,6 @@ const PROJETOS: Projeto[] = [
     nota: "Cardápio, mesa e preços inventados.",
     codigo: CODIGO_GESTAO,
     Demo: Gestao,
-    previa: <PreviaGestao />,
     chamada: "Do pedido na mesa à conta fechada, sem papel.",
   },
   {
@@ -48,7 +46,6 @@ const PROJETOS: Projeto[] = [
     nota: "Publicações de exemplo.",
     codigo: CODIGO_STUDIO,
     Demo: Studio,
-    previa: <PreviaStudio />,
     chamada: "Revisar, agendar e publicar no mesmo lugar.",
   },
   {
@@ -57,9 +54,8 @@ const PROJETOS: Projeto[] = [
     rotuloAgora: "Agora", agora: "Já dá para dirigir, pular, mirar e enfrentar um adversário.",
     detalhe: "Um jogo 3D de batalha numa ilha. O adversário é controlado pelo computador, e o modo online entre jogadores vem depois. Aqui você testa o tanque inicial do jogo.",
     tecnologias: "C# e Unity 6 no jogo, Three.js nesta demonstração",
-    nota: "O vídeo do jogo entra aqui quando ele estiver pronto.",
+    nota: "Arena feita para o site com o tanque original do jogo.",
     Demo: Tanktoons,
-    previa: <PreviaJogo />,
     chamada: "Batalha de tanques em estilo cartoon. Dirija o tanque inicial.",
   },
 ];
@@ -67,36 +63,42 @@ const PROJETOS: Projeto[] = [
 const SEM_MOVIMENTO = "(prefers-reduced-motion: reduce)";
 
 export function Projetos() {
+  const palco = useRef<HTMLDivElement>(null);
   const janela = useRef<HTMLDialogElement>(null);
-  const grade = useRef<HTMLDivElement>(null);
+  const origem = useRef("50% 50%");
+  const [cena, setCena] = useState(0);
   const [aberto, setAberto] = useState<string | null>(null);
   const [verCodigo, setVerCodigo] = useState(false);
   const indice = PROJETOS.findIndex((x) => x.id === aberto);
   const p = PROJETOS[indice];
   const seguinte = PROJETOS[(indice + 1) % PROJETOS.length];
 
-  function recorte(id: string) {
-    const r = grade.current?.querySelector(`[data-projeto="${id}"]`)?.getBoundingClientRect();
-    if (!r) return "inset(40% 30% round 20px)";
-    return `inset(${Math.max(0, r.top)}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px round 20px)`;
-  }
+  useEffect(() => {
+    const cenas = [...(palco.current?.querySelectorAll<HTMLElement>("[data-cena]") ?? [])];
+    const observador = new IntersectionObserver(
+      (itens) => itens.forEach((i) => i.isIntersecting && setCena(Number((i.target as HTMLElement).dataset.cena))),
+      { rootMargin: "-50% 0px -49% 0px" },
+    );
+    cenas.forEach((c) => observador.observe(c));
+    return () => observador.disconnect();
+  }, []);
 
-  function abrir(id: string) {
+  function abrir(id: string, e?: MouseEvent) {
     setAberto(id);
     setVerCodigo(false);
     const d = janela.current;
     if (!d || d.open) return;
-    const inicio = recorte(id);
+    origem.current = e?.clientX ? `${e.clientX}px ${e.clientY}px` : "50% 50%";
     d.showModal();
     if (!matchMedia(SEM_MOVIMENTO).matches)
-      d.animate([{ clipPath: inicio }, { clipPath: "inset(0 round 0)" }], { duration: 520, easing: "cubic-bezier(.2,.85,.2,1)" });
+      d.animate([{ clipPath: `circle(0 at ${origem.current})` }, { clipPath: `circle(150vmax at ${origem.current})` }], { duration: 750, easing: "cubic-bezier(.5,0,.2,1)" });
   }
 
   function fechar() {
     const d = janela.current;
-    if (!d?.open || !aberto) return;
+    if (!d?.open) return;
     if (matchMedia(SEM_MOVIMENTO).matches) return d.close();
-    d.animate([{ clipPath: "inset(0 round 0)", opacity: 1 }, { clipPath: recorte(aberto), opacity: 1, offset: 0.85 }, { clipPath: recorte(aberto), opacity: 0 }], { duration: 360, easing: "cubic-bezier(.4,0,.2,1)" }).onfinish = () => d.close();
+    d.animate([{ clipPath: `circle(120vmax at ${origem.current})` }, { clipPath: `circle(0 at ${origem.current})` }], { duration: 480, easing: "cubic-bezier(.5,0,.2,1)" }).onfinish = () => d.close();
   }
 
   function avancar() {
@@ -114,23 +116,37 @@ export function Projetos() {
   }, []);
 
   return (
-    <section className="projetos" id="projetos">
-      <div className="faixa">
-        <header className="cabeca surgir">
-          <h2>Projetos que você pode testar</h2>
-          <p>Abra um cartão, use a versão reduzida e veja um trecho do código.</p>
-        </header>
-        <div className="grade" ref={grade}>
-          {PROJETOS.map((x) => (
-            <button key={x.id} type="button" data-projeto={x.id} className={`janela projeto ${x.id}`} onClick={() => abrir(x.id)}>
-              <span className="previa" aria-hidden="true">{x.previa}</span>
-              <span className="legenda">
-                <span className="titulo">{x.titulo}<span className="estado">{x.estado}</span></span>
-                <span className="chamada">{x.chamada}</span>
-              </span>
-            </button>
-          ))}
+    <div className={`palco cena-${cena}`} ref={palco}>
+      <div className="fundo"><Particulas cena={cena} /></div>
+      <section className="cena abertura" id="inicio" data-cena={0} data-ativa={cena === 0}>
+        <div className="faixa texto">
+          <h1><span className="oculto">dev.jotta. </span>Transformo trabalho manual em software.</h1>
+          <p>Sou João Victor, desenvolvedor e estudante de Análise e Desenvolvimento de Sistemas na PUCPR.</p>
+          <div className="botoes">
+            <a className="botao cheio" href="#projetos">Ver projetos</a>
+            <a className="botao" href="#contato">Entrar em contato</a>
+          </div>
+          <p className="dica"><span className="so-mouse">Passe o mouse na marca ou clique para espalhar</span><span className="so-toque">Toque na marca para espalhar</span></p>
         </div>
+      </section>
+      <div id="projetos">
+        {PROJETOS.map((x, i) => (
+          <section key={x.id} id={x.id} className={`cena projeto ${x.id}`} data-cena={i + 1} data-ativa={cena === i + 1}>
+            <div className="faixa">
+              <div className="texto">
+                <p className="estado">{x.estado}</p>
+                <h2>{x.titulo}</h2>
+                <p className="chamada">{x.chamada}</p>
+                <dl className="mudanca">
+                  <div><dt>Antes</dt><dd>{x.antes}</dd></div>
+                  <div><dt>{x.rotuloAgora}</dt><dd>{x.agora}</dd></div>
+                </dl>
+                <button type="button" className="botao cheio" onClick={(e) => abrir(x.id, e)}>{x.id === "jogo" ? "Jogar agora" : "Testar agora"}</button>
+                <p className="tecnologias">{x.tecnologias}</p>
+              </div>
+            </div>
+          </section>
+        ))}
       </div>
 
       <dialog ref={janela} className={`painel ${p?.id ?? ""}`} aria-label={p?.titulo} onCancel={(e) => { e.preventDefault(); fechar(); }} onClose={() => setAberto(null)}>
@@ -143,22 +159,18 @@ export function Projetos() {
               </div>
             </div>
             <div className="faixa painel-corpo" key={p.id}>
-              <div className="resumo">
+              <div className="painel-cabeca">
                 <div>
-                  <h2>{p.titulo} <span className="estado">{p.estado}</span></h2>
+                  <h2>{p.titulo}</h2>
                   <p>{p.detalhe}</p>
                 </div>
-                <dl className="mudanca">
-                  <div><dt>Antes</dt><dd>{p.antes}</dd></div>
-                  <div><dt>{p.rotuloAgora}</dt><dd>{p.agora}</dd></div>
-                </dl>
+                {p.codigo && (
+                  <div className="modo" role="group" aria-label="Modo de exibição">
+                    <button type="button" aria-pressed={!verCodigo} onClick={() => setVerCodigo(false)}>Testar</button>
+                    <button type="button" aria-pressed={verCodigo} onClick={() => setVerCodigo(true)}>Ver código</button>
+                  </div>
+                )}
               </div>
-              {p.codigo && (
-                <div className="modo" role="group" aria-label="Modo de exibição">
-                  <button type="button" aria-pressed={!verCodigo} onClick={() => setVerCodigo(false)}>Testar</button>
-                  <button type="button" aria-pressed={verCodigo} onClick={() => setVerCodigo(true)}>Ver código</button>
-                </div>
-              )}
               <div hidden={verCodigo}><p.Demo /></div>
               {verCodigo && p.codigo && <Codigo texto={p.codigo} />}
               <p className="nota"><span>{p.tecnologias}</span><span>{verCodigo ? "Trecho resumido desta demonstração." : p.nota}</span></p>
@@ -166,6 +178,6 @@ export function Projetos() {
           </>
         )}
       </dialog>
-    </section>
+    </div>
   );
 }

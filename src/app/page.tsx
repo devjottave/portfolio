@@ -1,5 +1,3 @@
-import { Abertura } from "@/components/Abertura";
-import { Brilho } from "@/components/Brilho";
 import { Letreiro } from "@/components/Letreiro";
 import { Projetos } from "@/components/Projetos";
 import { Topo } from "@/components/Topo";
@@ -16,10 +14,8 @@ export default function Pagina() {
   return (
     <>
       <a className="pular" href="#projetos">Pular para os projetos</a>
-      <Brilho />
       <Topo />
       <main>
-        <Abertura />
         <Projetos />
         <section className="sobre" id="sobre">
           <div className="faixa dupla">
