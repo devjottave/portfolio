@@ -1,12 +1,9 @@
 export type Idioma = "pt" | "en" | "es";
 
 const pt = {
-  menu: { projetos: "Projetos", sobre: "Sobre mim", contato: "Contato", pular: "Pular para os projetos", idioma: "Idioma", claro: "Mudar para o modo claro", escuro: "Mudar para o modo escuro" },
-  abertura: {
-    titulo: "Oi, eu sou o João Victor.",
-    texto: "Desenvolvo sistemas, automações e jogos. Comecei resolvendo problemas do meu próprio trabalho.",
-    ver: "Ver projetos", falar: "Falar comigo", mouse: "O tanque segue o seu mouse. Clique para atirar.", toque: "Toque nas letras para atirar.",
-  },
+  menu: { projetos: "Projetos", experiencia: "Experiência", contato: "Contato", pular: "Pular para os projetos", idioma: "Idioma", claro: "Mudar para o modo claro", escuro: "Mudar para o modo escuro" },
+  abertura: { titulo: "João Victor", texto: "Desenvolvedor em Mafra, Santa Catarina. Crio sistemas, automações e jogos, e boa parte deles nasceu de problemas que encontrei no trabalho.", disponivel: "Disponível para vaga em TI e projetos" },
+  lista: { titulo: "Projetos", texto: "Abra qualquer um e use uma versão reduzida, com dados de exemplo.", estado: "Estado", tecnologias: "Tecnologias" },
   rotulos: { antes: "Antes", testar: "Testar agora", jogar: "Jogar agora", fechar: "Fechar", proximo: "Próximo", demo: "Testar", codigo: "Ver código", trecho: "Trecho resumido desta demonstração.", modo: "Modo de exibição" },
   projetos: {
     monitor: {
@@ -35,9 +32,8 @@ const pt = {
     },
   },
   sobre: {
-    titulo: "Entendo a rotina antes de programar",
-    texto: "Sou de Mafra, Santa Catarina, e curso Análise e Desenvolvimento de Sistemas na PUCPR, com formatura prevista para o primeiro semestre de 2027.",
-    caminho: "Por onde passei", uso: "Com o que trabalho",
+    caminho: "Experiência", formacao: "Formação", uso: "Conhecimentos",
+    curso: ["Desde 2024", "Análise e Desenvolvimento de Sistemas", "PUCPR. Formatura prevista para o primeiro semestre de 2027."],
     passos: [
       ["Desde 2026", "Operação", "Rotas e atendimentos numa empresa de guincho, onde o monitor de viagens nasceu."],
       ["2024 a 2026", "Estoque", "Recebimento, separação e expedição de mercadorias."],
@@ -51,18 +47,17 @@ const pt = {
       ["Design", "Photoshop, Illustrator e After Effects"],
     ],
   },
-  contato: { titulo: "Vamos conversar?", texto: "Procuro uma vaga em TI e também aceito projetos de sites e sistemas.", email: "Enviar e-mail" },
+  contato: { titulo: "Vamos conversar?", texto: "Procuro uma vaga em TI e também aceito projetos de sites e sistemas.", copiar: "Copiar e-mail", copiado: "E-mail copiado" },
   comum: { reiniciar: "Reiniciar", ate: "até", frota: "frota" },
   monitor: {
     origem: "Origem", destino: "Destino", frotaBase: "Frota e base", avisar: "Avisar a partir de", calculando: "Calculando…", registrar: "Registrar viagem", alertas: "Alertas",
     vazio: "O alerta chega aqui quando a viagem passa do limite.", divulgar: "Divulgar retorno", ignorar: "Ignorar", ignorada: "Ignorada", naBase: "Já terminou na base", livre: "Retorno livre para",
     recados: { ajuda: "Escolha a rota e registre a viagem.", igual: "Escolha um destino diferente da origem.", calculo: "Calculando a distância…", abaixo: "Abaixo do limite. Nenhum alerta enviado.", passou: "Passou do limite. Alerta enviado." },
-    hoje: "Viagens de hoje", longa: "Viagem longa",
   },
   gestao: {
     mesa: "Mesa 12", pergunta: "O que vai ser hoje?", tirar: "Tirar", adicionar: "Adicionar", enviar: "Enviar pedido com", item: "item", itens: "itens", escolha: "Escolha um item",
     Cozinha: "Cozinha", Bar: "Bar", entregue: "Tudo entregue.", aguardando: "Aguardando pedidos.", pronto: "Pronto", conta: "Conta da mesa 12", contaVazia: "A conta da mesa se monta sozinha a cada pedido.",
-    taxa: "Taxa de serviço de 10%", dividir: "Dividir por", pessoa: "pessoa", pessoas: "pessoas", cada: "para cada um", paga: "Conta paga", espera: "Aguardando entrega", fechar: "Fechar a conta", caixa: "Caixa", botao: "Enviar pedido",
+    taxa: "Taxa de serviço de 10%", dividir: "Dividir por", pessoa: "pessoa", pessoas: "pessoas", cada: "para cada um", paga: "Conta paga", espera: "Aguardando entrega", fechar: "Fechar a conta",
     cardapio: [["Porção de tilápia", "porções de tilápia"], ["Batata frita", "batatas fritas"], ["Suco de laranja", "sucos de laranja"], ["Água com gás", "águas com gás"]],
   },
   studio: {
@@ -72,7 +67,6 @@ const pt = {
       { curto: "Dicas de Git", paginas: ["Comandos Git que salvam seu dia", "git stash guarda o que você ainda não terminou", "git reset --soft HEAD~1 desfaz o último commit sem perder nada"], legenda: "Aquele commit errado, a troca de branch no meio do trabalho. Separei o que resolve as situações mais chatas." },
       { curto: "Dicas de CSS", paginas: ["Seu CSS não precisa de tanta media query", "clamp() ajusta o tamanho entre um mínimo e um máximo", "auto-fit deixa a grade decidir quantas colunas cabem"], legenda: "Duas funções que deixam o layout se adaptar sozinho, com menos código para manter." },
     ],
-    capas: ["Comandos Git que salvam seu dia", "Seu CSS não precisa de tanta media query", "React: quando usar useMemo", "SQL: entenda o JOIN de vez", "Erros comuns com async e await", "Como organizar seu primeiro projeto"],
   },
   jogo: {
     arena: "Arena do Tanktoons. Use W, A, S e D para dirigir e clique para atirar.", foto: "Tanque verde com estrela do Tanktoons", erro: "Seu navegador não conseguiu abrir a cena 3D.", carregando: "Carregando o tanque…",
@@ -83,12 +77,9 @@ const pt = {
 export type Textos = typeof pt;
 
 const en: Textos = {
-  menu: { projetos: "Projects", sobre: "About me", contato: "Contact", pular: "Skip to projects", idioma: "Language", claro: "Switch to light mode", escuro: "Switch to dark mode" },
-  abertura: {
-    titulo: "Hi, I'm João Victor.",
-    texto: "I build systems, automations and games. I started by solving problems in my own job.",
-    ver: "See projects", falar: "Get in touch", mouse: "The tank follows your mouse. Click to shoot.", toque: "Tap the letters to shoot.",
-  },
+  menu: { projetos: "Projects", experiencia: "Experience", contato: "Contact", pular: "Skip to projects", idioma: "Language", claro: "Switch to light mode", escuro: "Switch to dark mode" },
+  abertura: { titulo: "João Victor", texto: "Developer in Mafra, southern Brazil. I build systems, automations and games, and many of them came from problems I found at work.", disponivel: "Available for tech jobs and projects" },
+  lista: { titulo: "Projects", texto: "Open any of them and use a smaller version with sample data.", estado: "Status", tecnologias: "Technologies" },
   rotulos: { antes: "Before", testar: "Try it now", jogar: "Play now", fechar: "Close", proximo: "Next", demo: "Try", codigo: "See code", trecho: "Shortened excerpt from this demo.", modo: "View mode" },
   projetos: {
     monitor: {
@@ -117,9 +108,8 @@ const en: Textos = {
     },
   },
   sobre: {
-    titulo: "I learn the routine before I code",
-    texto: "I'm from Mafra, in southern Brazil, and I study Systems Analysis and Development at PUCPR, expecting to graduate in the first half of 2027.",
-    caminho: "Where I've worked", uso: "What I work with",
+    caminho: "Experience", formacao: "Education", uso: "Skills",
+    curso: ["Since 2024", "Systems Analysis and Development", "PUCPR. Expected to graduate in the first half of 2027."],
     passos: [
       ["Since 2026", "Operations", "Routes and service calls at a towing company, where the trip monitor was born."],
       ["2024 to 2026", "Warehouse", "Receiving, picking and shipping goods."],
@@ -133,18 +123,17 @@ const en: Textos = {
       ["Design", "Photoshop, Illustrator and After Effects"],
     ],
   },
-  contato: { titulo: "Shall we talk?", texto: "I'm looking for a job in tech and I also take on website and system projects.", email: "Send e-mail" },
+  contato: { titulo: "Shall we talk?", texto: "I'm looking for a job in tech and I also take on website and system projects.", copiar: "Copy e-mail", copiado: "E-mail copied" },
   comum: { reiniciar: "Restart", ate: "to", frota: "truck" },
   monitor: {
     origem: "From", destino: "To", frotaBase: "Truck and base", avisar: "Alert from", calculando: "Calculating…", registrar: "Log trip", alertas: "Alerts",
     vazio: "The alert shows up here when a trip goes over the limit.", divulgar: "Offer return trip", ignorar: "Ignore", ignorada: "Ignored", naBase: "Already ended at base", livre: "Free return to",
     recados: { ajuda: "Pick a route and log the trip.", igual: "Pick a destination different from the origin.", calculo: "Calculating the distance…", abaixo: "Below the limit. No alert sent.", passou: "Over the limit. Alert sent." },
-    hoje: "Today's trips", longa: "Long trip",
   },
   gestao: {
     mesa: "Table 12", pergunta: "What will it be today?", tirar: "Remove", adicionar: "Add", enviar: "Send order with", item: "item", itens: "items", escolha: "Pick an item",
     Cozinha: "Kitchen", Bar: "Bar", entregue: "All delivered.", aguardando: "Waiting for orders.", pronto: "Ready", conta: "Table 12 bill", contaVazia: "The bill builds itself with each order.",
-    taxa: "10% service charge", dividir: "Split between", pessoa: "person", pessoas: "people", cada: "each", paga: "Bill paid", espera: "Waiting for delivery", fechar: "Close the bill", caixa: "Cashier", botao: "Send order",
+    taxa: "10% service charge", dividir: "Split between", pessoa: "person", pessoas: "people", cada: "each", paga: "Bill paid", espera: "Waiting for delivery", fechar: "Close the bill",
     cardapio: [["Fried tilapia", "fried tilapias"], ["French fries", "french fries"], ["Orange juice", "orange juices"], ["Sparkling water", "sparkling waters"]],
   },
   studio: {
@@ -154,7 +143,6 @@ const en: Textos = {
       { curto: "Git tips", paginas: ["Git commands that save your day", "git stash keeps what you haven't finished yet", "git reset --soft HEAD~1 undoes the last commit without losing anything"], legenda: "That wrong commit, the branch switch halfway through. I picked what solves the most annoying cases." },
       { curto: "CSS tips", paginas: ["Your CSS doesn't need so many media queries", "clamp() keeps a size between a minimum and a maximum", "auto-fit lets the grid decide how many columns fit"], legenda: "Two functions that let the layout adapt by itself, with less code to maintain." },
     ],
-    capas: ["Git commands that save your day", "Your CSS doesn't need so many media queries", "React: when to use useMemo", "SQL: finally understand JOIN", "Common async and await mistakes", "How to organize your first project"],
   },
   jogo: {
     arena: "Tanktoons arena. Use W, A, S and D to drive and click to shoot.", foto: "Green Tanktoons tank with a star", erro: "Your browser could not open the 3D scene.", carregando: "Loading the tank…",
@@ -163,12 +151,9 @@ const en: Textos = {
 };
 
 const es: Textos = {
-  menu: { projetos: "Proyectos", sobre: "Sobre mí", contato: "Contacto", pular: "Ir a los proyectos", idioma: "Idioma", claro: "Cambiar al modo claro", escuro: "Cambiar al modo oscuro" },
-  abertura: {
-    titulo: "Hola, soy João Victor.",
-    texto: "Desarrollo sistemas, automatizaciones y juegos. Empecé resolviendo problemas de mi propio trabajo.",
-    ver: "Ver proyectos", falar: "Hablar conmigo", mouse: "El tanque sigue tu ratón. Haz clic para disparar.", toque: "Toca las letras para disparar.",
-  },
+  menu: { projetos: "Proyectos", experiencia: "Experiencia", contato: "Contacto", pular: "Ir a los proyectos", idioma: "Idioma", claro: "Cambiar al modo claro", escuro: "Cambiar al modo oscuro" },
+  abertura: { titulo: "João Victor", texto: "Desarrollador en Mafra, sur de Brasil. Creo sistemas, automatizaciones y juegos, y muchos nacieron de problemas que encontré en el trabajo.", disponivel: "Disponible para trabajo en TI y proyectos" },
+  lista: { titulo: "Proyectos", texto: "Abre cualquiera y usa una versión reducida, con datos de ejemplo.", estado: "Estado", tecnologias: "Tecnologías" },
   rotulos: { antes: "Antes", testar: "Probar ahora", jogar: "Jugar ahora", fechar: "Cerrar", proximo: "Siguiente", demo: "Probar", codigo: "Ver código", trecho: "Fragmento resumido de esta demostración.", modo: "Modo de vista" },
   projetos: {
     monitor: {
@@ -197,9 +182,8 @@ const es: Textos = {
     },
   },
   sobre: {
-    titulo: "Entiendo la rutina antes de programar",
-    texto: "Soy de Mafra, en el sur de Brasil, y estudio Análisis y Desarrollo de Sistemas en la PUCPR, con graduación prevista para el primer semestre de 2027.",
-    caminho: "Por dónde pasé", uso: "Con qué trabajo",
+    caminho: "Experiencia", formacao: "Formación", uso: "Conocimientos",
+    curso: ["Desde 2024", "Análisis y Desarrollo de Sistemas", "PUCPR. Graduación prevista para el primer semestre de 2027."],
     passos: [
       ["Desde 2026", "Operación", "Rutas y servicios en una empresa de grúas, donde nació el monitor de viajes."],
       ["2024 a 2026", "Almacén", "Recepción, preparación y envío de mercancías."],
@@ -213,18 +197,17 @@ const es: Textos = {
       ["Diseño", "Photoshop, Illustrator y After Effects"],
     ],
   },
-  contato: { titulo: "¿Hablamos?", texto: "Busco trabajo en TI y también acepto proyectos de sitios y sistemas.", email: "Enviar correo" },
+  contato: { titulo: "¿Hablamos?", texto: "Busco trabajo en TI y también acepto proyectos de sitios y sistemas.", copiar: "Copiar correo", copiado: "Correo copiado" },
   comum: { reiniciar: "Reiniciar", ate: "a", frota: "grúa" },
   monitor: {
     origem: "Origen", destino: "Destino", frotaBase: "Grúa y base", avisar: "Avisar desde", calculando: "Calculando…", registrar: "Registrar viaje", alertas: "Alertas",
     vazio: "La alerta llega aquí cuando el viaje pasa del límite.", divulgar: "Ofrecer regreso", ignorar: "Ignorar", ignorada: "Ignorada", naBase: "Ya terminó en la base", livre: "Regreso libre a",
     recados: { ajuda: "Elige la ruta y registra el viaje.", igual: "Elige un destino diferente del origen.", calculo: "Calculando la distancia…", abaixo: "Por debajo del límite. Ninguna alerta enviada.", passou: "Pasó del límite. Alerta enviada." },
-    hoje: "Viajes de hoy", longa: "Viaje largo",
   },
   gestao: {
     mesa: "Mesa 12", pergunta: "¿Qué va a ser hoy?", tirar: "Quitar", adicionar: "Agregar", enviar: "Enviar pedido con", item: "ítem", itens: "ítems", escolha: "Elige un ítem",
     Cozinha: "Cocina", Bar: "Bar", entregue: "Todo entregado.", aguardando: "Esperando pedidos.", pronto: "Listo", conta: "Cuenta de la mesa 12", contaVazia: "La cuenta se arma sola con cada pedido.",
-    taxa: "Servicio del 10%", dividir: "Dividir entre", pessoa: "persona", pessoas: "personas", cada: "para cada uno", paga: "Cuenta pagada", espera: "Esperando entrega", fechar: "Cerrar la cuenta", caixa: "Caja", botao: "Enviar pedido",
+    taxa: "Servicio del 10%", dividir: "Dividir entre", pessoa: "persona", pessoas: "personas", cada: "para cada uno", paga: "Cuenta pagada", espera: "Esperando entrega", fechar: "Cerrar la cuenta",
     cardapio: [["Tilapia frita", "tilapias fritas"], ["Papas fritas", "papas fritas"], ["Jugo de naranja", "jugos de naranja"], ["Agua con gas", "aguas con gas"]],
   },
   studio: {
@@ -234,7 +217,6 @@ const es: Textos = {
       { curto: "Consejos de Git", paginas: ["Comandos de Git que salvan tu día", "git stash guarda lo que aún no terminaste", "git reset --soft HEAD~1 deshace el último commit sin perder nada"], legenda: "Ese commit equivocado, el cambio de branch a mitad del trabajo. Reuní lo que resuelve los casos más molestos." },
       { curto: "Consejos de CSS", paginas: ["Tu CSS no necesita tantas media queries", "clamp() ajusta el tamaño entre un mínimo y un máximo", "auto-fit deja que la cuadrícula decida cuántas columnas caben"], legenda: "Dos funciones que dejan que el diseño se adapte solo, con menos código que mantener." },
     ],
-    capas: ["Comandos de Git que salvan tu día", "Tu CSS no necesita tantas media queries", "React: cuándo usar useMemo", "SQL: entiende el JOIN de una vez", "Errores comunes con async y await", "Cómo organizar tu primer proyecto"],
   },
   jogo: {
     arena: "Arena de Tanktoons. Usa W, A, S y D para conducir y haz clic para disparar.", foto: "Tanque verde con estrella de Tanktoons", erro: "Tu navegador no pudo abrir la escena 3D.", carregando: "Cargando el tanque…",

@@ -18,8 +18,12 @@ const FROTAS: Frota[] = [
   { numero: "031", base: "Rio do Sul" },
 ];
 const LIMITE_INICIAL = 100;
+const EXEMPLO: Viagem[] = [
+  { id: -1, frota: FROTAS[1], de: "Mafra", para: "Chapecó", km: distanciaKm(cidade("Mafra"), cidade("Chapecó")), hora: "14:32" },
+  { id: -2, frota: FROTAS[0], de: "Joinville", para: "Lages", km: distanciaKm(cidade("Joinville"), cidade("Lages")), hora: "13:05", vale: true },
+];
 
-export function Monitor() {
+export function Monitor({ exemplo = false }: { exemplo?: boolean }) {
   const parado = useReducedMotion();
   const { t } = usePreferencias();
   const m = t.monitor;
@@ -27,10 +31,10 @@ export function Monitor() {
   const [para, setPara] = useState("Chapecó");
   const [frota, setFrota] = useState(1);
   const [limite, setLimite] = useState(LIMITE_INICIAL);
-  const [avanco, setAvanco] = useState(0);
+  const [avanco, setAvanco] = useState(exemplo ? 1 : 0);
   const [rodando, setRodando] = useState(false);
-  const [viagens, setViagens] = useState<Viagem[]>([]);
-  const [recado, setRecado] = useState<Recado>("ajuda");
+  const [viagens, setViagens] = useState<Viagem[]>(exemplo ? EXEMPLO : []);
+  const [recado, setRecado] = useState<Recado>(exemplo ? "passou" : "ajuda");
   const animacao = useRef<{ stop: () => void } | null>(null);
   const proximo = useRef(1);
 
@@ -79,10 +83,10 @@ export function Monitor() {
     <div className="demo demo-monitor">
       <form className="folha viagem" onSubmit={(e) => { e.preventDefault(); registrar(); }}>
         <div className="campos">
-          <label>{m.origem}<select id="origem" value={de} onChange={(e) => trocar(() => setDe(e.target.value))}>{opcoes}</select></label>
-          <label>{m.destino}<select id="destino" value={para} onChange={(e) => trocar(() => setPara(e.target.value))}>{opcoes}</select></label>
+          <label>{m.origem}<select value={de} onChange={(e) => trocar(() => setDe(e.target.value))}>{opcoes}</select></label>
+          <label>{m.destino}<select value={para} onChange={(e) => trocar(() => setPara(e.target.value))}>{opcoes}</select></label>
           <label>{m.frotaBase}
-            <select id="frota" value={frota} onChange={(e) => setFrota(Number(e.target.value))}>
+            <select value={frota} onChange={(e) => setFrota(Number(e.target.value))}>
               {FROTAS.map((f, i) => <option key={f.numero} value={i}>{f.numero}, {f.base}</option>)}
             </select>
           </label>
@@ -100,7 +104,7 @@ export function Monitor() {
 
         <div className="acao">
           <label>{m.avisar} {limite} km
-            <input id="limite" type="range" min={50} max={400} step={10} value={limite} onChange={(e) => trocar(() => setLimite(Number(e.target.value)))} />
+            <input type="range" min={50} max={400} step={10} value={limite} onChange={(e) => trocar(() => setLimite(Number(e.target.value)))} />
           </label>
           <button className="botao cor" disabled={rodando}>{rodando ? m.calculando : m.registrar}</button>
         </div>

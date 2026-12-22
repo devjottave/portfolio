@@ -18,17 +18,21 @@ const CARDAPIO: Item[] = [
   { icone: "agua", posicao: 3, preco: 6, setor: "Bar" },
 ];
 const VAZIO = [0, 0, 0, 0];
+const EXEMPLO: Comanda[] = [
+  { id: -1, setor: "Cozinha", linhas: [{ item: CARDAPIO[0], quantidade: 1 }], pronta: false },
+  { id: -2, setor: "Bar", linhas: [{ item: CARDAPIO[2], quantidade: 2 }], pronta: false },
+];
 
-export function Gestao() {
+export function Gestao({ exemplo = false }: { exemplo?: boolean }) {
   const parado = useReducedMotion();
   const { t, idioma } = usePreferencias();
   const g = t.gestao;
   const nome = (item: Item) => g.cardapio[item.posicao][0];
   const descrever = (item: Item, q: number) => `${q} ${q === 1 ? nome(item).toLowerCase() : g.cardapio[item.posicao][1]}`;
   const dinheiro = (v: number) => reais(v, idioma);
-  const [carrinho, setCarrinho] = useState([1, 0, 2, 0]);
-  const [comandas, setComandas] = useState<Comanda[]>([]);
-  const [conta, setConta] = useState(VAZIO);
+  const [carrinho, setCarrinho] = useState(exemplo ? [0, 1, 0, 1] : [1, 0, 2, 0]);
+  const [comandas, setComandas] = useState<Comanda[]>(exemplo ? EXEMPLO : []);
+  const [conta, setConta] = useState(exemplo ? [1, 0, 2, 0] : VAZIO);
   const [taxa, setTaxa] = useState(true);
   const [pessoas, setPessoas] = useState(1);
   const [paga, setPaga] = useState(false);
@@ -125,9 +129,9 @@ export function Gestao() {
             <ul className="conta">
               {CARDAPIO.map((item, i) => conta[i] > 0 && <li key={item.posicao}><span>{descrever(item, conta[i])}</span><span>{dinheiro(conta[i] * item.preco)}</span></li>)}
             </ul>
-            <label className="marcar"><input id="taxa" type="checkbox" checked={taxa} disabled={paga} onChange={(e) => setTaxa(e.target.checked)} /> {g.taxa}</label>
+            <label className="marcar"><input type="checkbox" checked={taxa} disabled={paga} onChange={(e) => setTaxa(e.target.checked)} /> {g.taxa}</label>
             <label>{g.dividir}
-              <select id="pessoas" value={pessoas} disabled={paga} onChange={(e) => setPessoas(Number(e.target.value))}>
+              <select value={pessoas} disabled={paga} onChange={(e) => setPessoas(Number(e.target.value))}>
                 {[1, 2, 3, 4].map((n) => <option key={n} value={n}>{n} {n === 1 ? g.pessoa : g.pessoas}</option>)}
               </select>
             </label>

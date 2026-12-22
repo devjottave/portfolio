@@ -7,14 +7,14 @@ import { usePreferencias } from "./Preferencias";
 type Agenda = Record<number, number>;
 const ANTIGO = -1;
 
-export function Studio() {
+export function Studio({ exemplo = false }: { exemplo?: boolean }) {
   const parado = useReducedMotion();
   const { t } = usePreferencias();
   const s = t.studio;
   const [qual, setQual] = useState(0);
   const [pagina, setPagina] = useState(0);
   const [dia, setDia] = useState(1);
-  const [agenda, setAgenda] = useState<Agenda>({ 0: ANTIGO });
+  const [agenda, setAgenda] = useState<Agenda>(exemplo ? { 0: ANTIGO, 1: 0, 3: 1 } : { 0: ANTIGO });
   const post = s.posts[qual];
   const agendado = agenda[dia] === qual;
 

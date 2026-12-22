@@ -1,6 +1,6 @@
 # Portfólio de João Victor
 
-Site pessoal em 3D, com quatro projetos para testar no navegador. Modo escuro e claro, em português, inglês e espanhol.
+Site pessoal com quatro projetos para testar no navegador. Modo escuro e claro, em português, inglês e espanhol.
 
 - **Monitor de viagens:** calcula a rota, avisa quando a viagem é longa e mostra o retorno livre.
 - **Gestão para restaurante:** pedido pela mesa, cozinha, bar e caixa.

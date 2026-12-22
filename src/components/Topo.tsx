@@ -18,7 +18,7 @@ export function Topo() {
         <a href="#inicio" className="marca" aria-label="dev.jotta">dev<b>.jotta</b></a>
         <nav>
           <a href="#projetos">{t.menu.projetos}</a>
-          <a href="#sobre">{t.menu.sobre}</a>
+          <a href="#experiencia">{t.menu.experiencia}</a>
           <a href="#contato">{t.menu.contato}</a>
         </nav>
         <div className="ajustes">

@@ -1,66 +1,93 @@
 "use client";
 
-import { Palco } from "./Palco";
+import { useState } from "react";
+import { Letreiro } from "./Letreiro";
 import { usePreferencias } from "./Preferencias";
 import { Projetos } from "./Projetos";
 import { Topo } from "./Topo";
 
+const EMAIL = "joao_vp_rodrigues@outlook.com";
+
+function Redes() {
+  return (
+    <>
+      <a className="botao" href="https://github.com/devjottave" rel="me noreferrer">GitHub</a>
+      <a className="botao" href="https://www.linkedin.com/in/devjotta" rel="me noreferrer">LinkedIn</a>
+    </>
+  );
+}
+
 export function Pagina() {
   const { t } = usePreferencias();
   const { abertura: a, sobre: s, contato: c } = t;
+  const [copiado, setCopiado] = useState(false);
+
+  async function copiar() {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2200);
+    } catch {
+      location.href = `mailto:${EMAIL}`;
+    }
+  }
+
   return (
     <>
       <a className="pular" href="#projetos">{t.menu.pular}</a>
-      <Palco />
       <Topo />
-      <main>
-        <section className="cena abertura" id="inicio" data-cena="abertura">
-          <div className="faixa">
-            <div className="abertura-texto">
+      <main className="faixa">
+        <section className="abertura" id="inicio">
+          <Letreiro />
+          <div className="apresentacao">
+            <div>
               <h1>{a.titulo}</h1>
-              <p>{a.texto}</p>
+              <p className="disponivel"><i />{a.disponivel}</p>
+            </div>
+            <div>
+              <p className="resumo">{a.texto}</p>
               <div className="botoes">
-                <a className="botao cheio" href="#projetos">{a.ver}</a>
-                <a className="botao" href="#contato">{a.falar}</a>
+                <a className="botao cheio" href="#projetos">{t.menu.projetos}</a>
+                <Redes />
               </div>
             </div>
-            <p className="dica"><span className="so-mouse">{a.mouse}</span><span className="so-toque">{a.toque}</span></p>
           </div>
         </section>
+
         <Projetos />
-        <section className="sobre" id="sobre" data-cena="sobre">
-          <div className="faixa">
-            <header>
-              <h2>{s.titulo}</h2>
-              <p>{s.texto}</p>
-            </header>
-            <div className="sobre-grade">
-              <div>
-                <h3>{s.caminho}</h3>
-                <ol>{s.passos.map(([ano, titulo, texto]) => <li key={ano}><span>{ano}</span><div><b>{titulo}</b><p>{texto}</p></div></li>)}</ol>
-              </div>
-              <div>
-                <h3>{s.uso}</h3>
-                <dl>{s.grupos.map(([nome, itens]) => <div key={nome}><dt>{nome}</dt><dd>{itens}</dd></div>)}</dl>
-              </div>
-            </div>
-          </div>
+
+        <section className="secao" id="experiencia">
+          <h2>{s.caminho}</h2>
+          <ol className="linhas">
+            {s.passos.map(([ano, titulo, texto]) => <li key={ano}><span>{ano}</span><b>{titulo}</b><p>{texto}</p></li>)}
+          </ol>
         </section>
-        <section className="cena contato" id="contato" data-cena="contato">
-          <div className="faixa">
-            <div className="abertura-texto">
-              <h2>{c.titulo}</h2>
-              <p>{c.texto}</p>
-              <div className="botoes">
-                <a className="botao cheio" href="mailto:joao_vp_rodrigues@outlook.com">{c.email}</a>
-                <a className="botao" href="https://www.linkedin.com/in/devjotta" rel="me noreferrer">LinkedIn</a>
-                <a className="botao" href="https://github.com/devjottave" rel="me noreferrer">GitHub</a>
-              </div>
-              <p className="endereco">joao_vp_rodrigues@outlook.com</p>
+
+        <section className="secao">
+          <h2>{s.formacao}</h2>
+          <ol className="linhas"><li><span>{s.curso[0]}</span><b>{s.curso[1]}</b><p>{s.curso[2]}</p></li></ol>
+        </section>
+
+        <section className="secao">
+          <h2>{s.uso}</h2>
+          <dl className="linhas duas">
+            {s.grupos.map(([nome, itens]) => <div key={nome}><dt>{nome}</dt><dd>{itens}</dd></div>)}
+          </dl>
+        </section>
+
+        <section className="secao" id="contato">
+          <h2>{t.menu.contato}</h2>
+          <div className="contato">
+            <p>{c.texto}</p>
+            <a className="endereco" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <div className="botoes">
+              <button type="button" className="botao cheio" onClick={copiar}><span aria-live="polite">{copiado ? c.copiado : c.copiar}</span></button>
+              <Redes />
             </div>
           </div>
         </section>
       </main>
+      <footer className="faixa rodape"><p>João Victor Peters Rodrigues</p><p>Mafra, Santa Catarina</p></footer>
     </>
   );
 }

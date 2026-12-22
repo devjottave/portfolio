@@ -27,8 +27,10 @@ export function Preferencias({ children }: { children: ReactNode }) {
   useEffect(() => { document.documentElement.lang = CODIGO_IDIOMA[idioma]; }, [idioma]);
 
   function mudarTema(novo: Tema) {
-    document.documentElement.dataset.tema = novo;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", novo === "claro" ? "#e8eaee" : "#0b0c0f");
+    const aplicar = () => { document.documentElement.dataset.tema = novo; };
+    if (document.startViewTransition) document.startViewTransition(aplicar);
+    else aplicar();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", novo === "claro" ? "#fafafa" : "#101113");
     guardar("tema", novo);
     setTema(novo);
   }

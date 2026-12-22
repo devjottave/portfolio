@@ -1,31 +1,29 @@
 "use client";
 
-import { useRef, useState, type ComponentType, type MouseEvent } from "react";
+import { useRef, useState, type ComponentType, type ReactNode } from "react";
 import { CODIGO_GESTAO, CODIGO_MONITOR, CODIGO_STUDIO } from "@/data/codigos";
 import { Codigo } from "./Codigo";
 import { Gestao } from "./Gestao";
 import { Monitor } from "./Monitor";
 import { usePreferencias } from "./Preferencias";
+import { Previa } from "./Previa";
 import { Studio } from "./Studio";
 import { Tanktoons } from "./Tanktoons";
 
 type Id = "monitor" | "gestao" | "studio" | "jogo";
-type Projeto = { id: Id; codigo?: string; Demo: ComponentType };
+type Projeto = { id: Id; codigo?: string; Demo: ComponentType; previa: ReactNode };
 
 const PROJETOS: Projeto[] = [
-  { id: "monitor", codigo: CODIGO_MONITOR, Demo: Monitor },
-  { id: "gestao", codigo: CODIGO_GESTAO, Demo: Gestao },
-  { id: "studio", codigo: CODIGO_STUDIO, Demo: Studio },
-  { id: "jogo", Demo: Tanktoons },
+  { id: "monitor", codigo: CODIGO_MONITOR, Demo: Monitor, previa: <Previa><Monitor exemplo /></Previa> },
+  { id: "gestao", codigo: CODIGO_GESTAO, Demo: Gestao, previa: <Previa><Gestao exemplo /></Previa> },
+  { id: "studio", codigo: CODIGO_STUDIO, Demo: Studio, previa: <Previa><Studio exemplo /></Previa> },
+  { id: "jogo", Demo: Tanktoons, previa: <img src="/arena.webp" alt="" width={1142} height={456} loading="lazy" /> },
 ];
-
-const SEM_MOVIMENTO = "(prefers-reduced-motion: reduce)";
 
 export function Projetos() {
   const { t } = usePreferencias();
   const r = t.rotulos;
   const janela = useRef<HTMLDialogElement>(null);
-  const origem = useRef("50% 50%");
   const [aberto, setAberto] = useState<string | null>(null);
   const [verCodigo, setVerCodigo] = useState(false);
   const indice = PROJETOS.findIndex((x) => x.id === aberto);
@@ -33,23 +31,12 @@ export function Projetos() {
   const dados = p && t.projetos[p.id];
   const seguinte = PROJETOS[(indice + 1) % PROJETOS.length];
 
-  function abrir(id: string, e?: MouseEvent) {
+  function abrir(id: Id) {
     setAberto(id);
     setVerCodigo(false);
-    const d = janela.current;
-    if (!d || d.open) return;
-    origem.current = e?.clientX ? `${e.clientX}px ${e.clientY}px` : "50% 50%";
-    d.showModal();
-    if (!matchMedia(SEM_MOVIMENTO).matches)
-      d.animate([{ clipPath: `circle(0 at ${origem.current})` }, { clipPath: `circle(150vmax at ${origem.current})` }], { duration: 750, easing: "cubic-bezier(.5,0,.2,1)" });
+    if (!janela.current?.open) janela.current?.showModal();
   }
-
-  function fechar() {
-    const d = janela.current;
-    if (!d?.open) return;
-    if (matchMedia(SEM_MOVIMENTO).matches) return d.close();
-    d.animate([{ clipPath: `circle(120vmax at ${origem.current})` }, { clipPath: `circle(0 at ${origem.current})` }], { duration: 480, easing: "cubic-bezier(.5,0,.2,1)" }).onfinish = () => d.close();
-  }
+  const fechar = () => janela.current?.close();
 
   function avancar() {
     setAberto(seguinte.id);
@@ -58,30 +45,38 @@ export function Projetos() {
   }
 
   return (
-    <div id="projetos">
+    <section className="projetos" id="projetos">
+      <header>
+        <h2>{t.lista.titulo}</h2>
+        <p>{t.lista.texto}</p>
+      </header>
       {PROJETOS.map((x) => {
         const d = t.projetos[x.id];
+        const acao = x.id === "jogo" ? r.jogar : r.testar;
         return (
-          <section key={x.id} className={`cena projeto ${x.id}`} data-cena={x.id}>
-            <div className="fixo">
-              <div className="faixa">
-                <div className="texto">
-                  <p className="estado">{d.estado}</p>
-                  <h2>{d.titulo}</h2>
-                  <p className="chamada">{d.chamada}</p>
-                  <dl>
-                    <div><dt>{r.antes}</dt><dd>{d.antes}</dd></div>
-                    <div><dt>{d.rotulo}</dt><dd>{d.agora}</dd></div>
-                  </dl>
-                  <button type="button" className="botao cor" onClick={(e) => abrir(x.id, e)}>{x.id === "jogo" ? r.jogar : r.testar}</button>
-                </div>
-              </div>
+          <article key={x.id} className={`projeto ${x.id}`}>
+            <div className="quadro">
+              {x.previa}
+              <button type="button" aria-label={`${acao}: ${d.titulo}`} onClick={() => abrir(x.id)} />
             </div>
-          </section>
+            <div className="projeto-texto">
+              <div>
+                <h3>{d.titulo}</h3>
+                <p>{d.chamada}</p>
+                <button type="button" className="botao" onClick={() => abrir(x.id)}>{acao}</button>
+              </div>
+              <dl>
+                <div><dt>{t.lista.estado}</dt><dd>{d.estado}</dd></div>
+                <div><dt>{r.antes}</dt><dd>{d.antes}</dd></div>
+                <div><dt>{d.rotulo}</dt><dd>{d.agora}</dd></div>
+                <div><dt>{t.lista.tecnologias}</dt><dd>{d.tecnologias}</dd></div>
+              </dl>
+            </div>
+          </article>
         );
       })}
 
-      <dialog ref={janela} className={`painel ${p?.id ?? ""}`} aria-label={dados?.titulo} onCancel={(e) => { e.preventDefault(); fechar(); }} onClose={() => setAberto(null)}>
+      <dialog ref={janela} className={`painel ${p?.id ?? ""}`} aria-label={dados?.titulo} onClose={() => setAberto(null)}>
         {p && dados && (
           <>
             <div className="painel-topo">
@@ -110,6 +105,6 @@ export function Projetos() {
           </>
         )}
       </dialog>
-    </div>
+    </section>
   );
 }
