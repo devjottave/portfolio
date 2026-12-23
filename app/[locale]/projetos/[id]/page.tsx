@@ -82,6 +82,20 @@ export default async function ProjectPage({ params }: Props) {
         </section>
       )}
 
+      {project.story && (
+        <section className="mt-12 border-t pt-10">
+          <h2 className="text-xl font-semibold tracking-tight">{t("howIBuilt")}</h2>
+          <div className="mt-6 grid gap-x-12 gap-y-8 md:grid-cols-3">
+            {project.story[locale].map(({ title, text }) => (
+              <div key={title}>
+                <h3 className="font-semibold text-accent-text">{title}</h3>
+                <p className="mt-2 leading-relaxed text-subtle">{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="mt-12 border-t pt-10">
         <h2 className="text-xl font-semibold tracking-tight">{t("demo")}</h2>
         <p className="mb-7 mt-1 text-subtle">{t("demoText")}</p>

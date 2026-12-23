@@ -17,6 +17,7 @@ export type Project = {
   before?: Localized;
   after?: Localized;
   note?: Localized;
+  story?: Record<Locale, { title: string; text: string }[]>;
 };
 
 export const projects: Project[] = [
@@ -39,6 +40,23 @@ export const projects: Project[] = [
     before: { pt: "15 minutos conferindo as viagens uma a uma.", en: "15 minutes checking trips one by one.", es: "15 minutos revisando los viajes uno por uno." },
     after: { pt: "5 minutos, com o alerta chegando sozinho.", en: "5 minutes, with alerts arriving on their own.", es: "5 minutos, con la alerta llegando sola." },
     note: { pt: "Motoristas e viagens inventados. Distância em linha reta mais 30%; o sistema real calcula por estrada.", en: "Made-up drivers and trips. Straight-line distance plus 30%; the real system uses road distance.", es: "Conductores y viajes inventados. Distancia en línea recta más 30%; el sistema real calcula por carretera." },
+    story: {
+      pt: [
+        { title: "O problema", text: "As viagens apareciam em uma lista que mudava o tempo todo. Para achar as longas, era preciso abrir uma por uma e medir a distância." },
+        { title: "A decisão", text: "O sistema da empresa não oferecia uma integração para eu usar. Em vez de esperar por isso, criei uma extensão que lê a tela já aberta no computador do turno, a cada minuto, e calcula a distância pela estrada." },
+        { title: "O que aprendi", text: "Automação que para em silêncio é pior que não ter. Por isso ele também avisa quando perde o acesso, e o painel mostra se está tudo funcionando." },
+      ],
+      en: [
+        { title: "The problem", text: "Trips showed up in a list that changed all the time. To find the long ones, someone had to open them one by one and measure the distance." },
+        { title: "The decision", text: "The company's system had no integration I could use. Instead of waiting for one, I built an extension that reads the screen already open on the shift computer, every minute, and calculates the road distance." },
+        { title: "What I learned", text: "Automation that stops silently is worse than none. That's why it also warns when it loses access, and the panel shows whether everything is working." },
+      ],
+      es: [
+        { title: "El problema", text: "Los viajes aparecían en una lista que cambiaba todo el tiempo. Para encontrar los largos, había que abrirlos uno por uno y medir la distancia." },
+        { title: "La decisión", text: "El sistema de la empresa no ofrecía una integración que yo pudiera usar. En vez de esperarla, creé una extensión que lee la pantalla ya abierta en la computadora del turno, cada minuto, y calcula la distancia por carretera." },
+        { title: "Lo que aprendí", text: "Una automatización que se detiene en silencio es peor que no tenerla. Por eso también avisa cuando pierde el acceso, y el panel muestra si todo funciona." },
+      ],
+    },
   },
   {
     id: "gestao-para-restaurante",
@@ -59,6 +77,23 @@ export const projects: Project[] = [
     before: { pt: "O cliente espera o garçom para conseguir pedir.", en: "Guests wait for a waiter before they can order.", es: "El cliente espera al camarero para poder pedir." },
     after: { pt: "Ele pede pelo celular e cada item cai na cozinha ou no bar.", en: "They order by phone and each item goes to the kitchen or the bar.", es: "Pide por el móvil y cada ítem llega a la cocina o al bar." },
     note: { pt: "Cardápio, mesa e preços inventados.", en: "Made-up menu, table and prices.", es: "Menú, mesa y precios inventados." },
+    story: {
+      pt: [
+        { title: "O problema", text: "O lugar tem restaurante, bar e lago, e o pedido precisa chegar certo em cada setor. O sistema atual não cobria tudo o que a equipe fazia no dia a dia." },
+        { title: "A decisão", text: "Comecei pela versão web, para testar rápido no celular de quem usa. O programa do caixa vem depois, pensado para computadores simples e para continuar funcionando se a internet cair." },
+        { title: "O que aprendi", text: "Visitar o local vale mais que imaginar telas. Foi vendo a rotina que defini que cada item vai sozinho para a cozinha ou para o bar, sem depender de alguém repassar." },
+      ],
+      en: [
+        { title: "The problem", text: "The place has a restaurant, a bar and a lake, and each order must reach the right area. The current system didn't cover everything the team did day to day." },
+        { title: "The decision", text: "I started with the web version, to test quickly on the phones of the people using it. The cashier program comes next, designed for simple computers and to keep working if the internet goes down." },
+        { title: "What I learned", text: "Visiting the place is worth more than imagining screens. Watching the routine led me to send each item straight to the kitchen or the bar, without depending on someone to pass it on." },
+      ],
+      es: [
+        { title: "El problema", text: "El lugar tiene restaurante, bar y lago, y cada pedido debe llegar bien a su sector. El sistema actual no cubría todo lo que el equipo hacía en el día a día." },
+        { title: "La decisión", text: "Empecé por la versión web, para probar rápido en el móvil de quien la usa. El programa de caja viene después, pensado para computadoras sencillas y para seguir funcionando si se cae internet." },
+        { title: "Lo que aprendí", text: "Visitar el lugar vale más que imaginar pantallas. Viendo la rutina definí que cada ítem va solo a la cocina o al bar, sin depender de que alguien lo pase." },
+      ],
+    },
   },
   {
     id: "prismax",
@@ -134,7 +169,7 @@ export const projects: Project[] = [
       en: ["Tabs for eating in and delivery, with payment and reopening", "Stock by category and customer records", "Daily menu artwork ready to save and share", "Different access for owner, staff and support", "Three color themes"],
       es: ["Comandas de consumo y entrega, con pago y reapertura", "Inventario por categoría y registro de clientes", "Diseño del menú del día listo para guardar y compartir", "Accesos diferentes para dueño, empleado y soporte", "Tres temas de colores"],
     },
-    status: { pt: "Aplicativo Android pronto, versão web planejada", en: "Android app ready, web version planned", es: "Aplicación Android lista, versión web planeada" },
+    status: { pt: "Em evolução, versão web planejada", en: "Being improved, web version planned", es: "En evolución, versión web planeada" },
     details: { pt: "Aplicativo Android nativo para um bar e lanchonete. O dono acompanha o resumo do dia, controla comandas e estoque e gera a imagem do cardápio sem precisar de outro programa.", en: "Native Android app for a bar and snack bar. The owner follows the day's summary, controls tabs and stock, and creates the menu image without another program.", es: "Aplicación Android nativa para un bar y cafetería. El dueño sigue el resumen del día, controla comandas e inventario y genera la imagen del menú sin otro programa." },
     before: { pt: "Montar a imagem do cardápio todos os dias.", en: "Putting together the menu image every day.", es: "Armar la imagen del menú todos los días." },
     after: { pt: "Digita os pratos e a arte sai pronta para compartilhar.", en: "Type the dishes and the artwork comes out ready to share.", es: "Escribe los platos y el diseño sale listo para compartir." },
@@ -154,7 +189,7 @@ export const projects: Project[] = [
       en: ["Road route between departure, pickup and delivery", "Optional return to the starting point", "Finds the toll plazas along the way", "Vehicle category and adjustable values"],
       es: ["Ruta por carretera entre salida, recogida y entrega", "Regreso opcional al punto de partida", "Busca los peajes del camino", "Categoría del vehículo y valores ajustables"],
     },
-    status: { pt: "Concluído", en: "Finished", es: "Terminado" },
+    status: { pt: "Em evolução", en: "Being improved", es: "En evolución" },
     details: { pt: "Site para um motorista de frete da região calcular o preço antes de fechar o serviço. Usa mapas abertos para traçar a rota e soma quilometragem e pedágio.", en: "Website for a local freight driver to work out the price before closing a job. It uses open maps to trace the route and adds mileage and tolls.", es: "Sitio para que un transportista de la región calcule el precio antes de cerrar el servicio. Usa mapas abiertos para trazar la ruta y suma kilometraje y peajes." },
     before: { pt: "Conferir a rota no mapa e fazer a conta na mão.", en: "Checking the route on a map and doing the math by hand.", es: "Revisar la ruta en el mapa y hacer la cuenta a mano." },
     after: { pt: "Informa as cidades e recebe o valor final.", en: "Enter the cities and get the final price.", es: "Indica las ciudades y recibe el valor final." },
@@ -174,7 +209,7 @@ export const projects: Project[] = [
       en: ["Create matches with team names", "Score from 0 to 12, with a truco button", "History saved on the phone itself", "Delete matches"],
       es: ["Creación de partidas con el nombre de los equipos", "Marcador de 0 a 12, con botón de truco", "Historial guardado en el propio móvil", "Eliminación de partidas"],
     },
-    status: { pt: "Concluído", en: "Finished", es: "Terminado" },
+    status: { pt: "Em evolução", en: "Being improved", es: "En evolución" },
     details: { pt: "Aplicativo Android para marcar os pontos do truco sem papel. Guarda cada partida no celular e mostra o histórico.", en: "Android app to keep truco scores without paper. It saves each match on the phone and shows the history.", es: "Aplicación Android para anotar los puntos del truco sin papel. Guarda cada partida en el móvil y muestra el historial." },
     before: { pt: "Pontos anotados em papel, ou no feijão.", en: "Points kept on paper, or with beans.", es: "Puntos anotados en papel, o con frijoles." },
     after: { pt: "O placar fica na tela e a partida fica salva.", en: "The score stays on screen and the match is saved.", es: "El marcador queda en la pantalla y la partida queda guardada." },

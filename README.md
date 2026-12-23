@@ -1,5 +1,7 @@
 # Portfólio de João Victor
 
+https://portfolio-devjotta.vercel.app
+
 Site pessoal em português, inglês e espanhol, com tema claro e escuro. Cada projeto tem uma demonstração para testar no navegador, com dados de exemplo.
 
 ## Tecnologias
@@ -24,7 +26,8 @@ Depois, abrir http://localhost:3000.
 | Habilidades | `data/skills.ts` |
 | Logotipos das habilidades | `public/icons` |
 | Experiência e formação | seção `Experience` em `messages` |
-| Nome, e-mail e redes sociais | `data/social-links.ts` |
+| Currículo em PDF | `public/curriculo` |
+| Nome, e-mail, WhatsApp e redes sociais | `data/social-links.ts` |
 | Textos de cada idioma | `messages/pt.json`, `messages/en.json`, `messages/es.json` |
 | Cores dos temas | `app/globals.css` |
 

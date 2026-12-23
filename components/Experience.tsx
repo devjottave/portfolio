@@ -1,5 +1,8 @@
+import { Download } from "lucide-react";
 import { useMessages, useTranslations } from "next-intl";
+import { siteOwner } from "@/data/social-links";
 import type pt from "@/messages/pt.json";
+import { buttonClass } from "./Button";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./SectionTitle";
 
@@ -28,10 +31,14 @@ function Timeline({ entries }: { entries: Entry[] }) {
 
 export function Experience() {
   const t = useTranslations("Experience");
+  const tHero = useTranslations("Hero");
   const { jobs, studies } = useMessages().Experience as unknown as (typeof pt)["Experience"];
   return (
     <section id="experiencia" className="container-page grid gap-x-16 gap-y-12 py-20 md:py-28 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-      <Reveal className="self-start lg:sticky lg:top-28"><SectionTitle title={t("title")} heading={t("heading")} /></Reveal>
+      <Reveal className="self-start lg:sticky lg:top-28">
+        <SectionTitle title={t("title")} heading={t("heading")} />
+        <a href={siteOwner.resume} download className={buttonClass("outline", "mt-8")}><Download className="size-[18px]" aria-hidden />{tHero("resume")}</a>
+      </Reveal>
       <div>
         <Reveal>
           <h3 className="mb-7 text-[22px] font-semibold tracking-tight">{t("work")}</h3>

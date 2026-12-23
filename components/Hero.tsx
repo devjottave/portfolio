@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { siteOwner } from "@/data/social-links";
 import { ButtonLink } from "./Button";
@@ -18,6 +18,7 @@ export function Hero() {
             <ButtonLink href="/#projetos">{t("projects")}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden /></ButtonLink>
             <ButtonLink href="/#contato" variant="outline">{t("contact")}</ButtonLink>
           </div>
+          <a href={siteOwner.resume} download className="mt-5 inline-flex items-center gap-2 py-2 text-[15px] font-medium underline-offset-4 hover:text-accent-text hover:underline"><Download className="size-[18px]" aria-hidden />{t("resume")}</a>
         </div>
         <SkillPuzzle className="w-full max-w-[380px] lg:max-w-none" />
       </div>

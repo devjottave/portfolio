@@ -26,9 +26,10 @@
   "Hero": {
     "greeting": "Olá, eu sou",
     "role": "Desenvolvedor Full Stack",
-    "description": "Transformo ideias em soluções digitais, criando experiências modernas, funcionais e intuitivas.",
+    "description": "Crio sistemas para problemas que vejo de perto. Um deles reduziu uma tarefa de 15 para 5 minutos.",
     "projects": "Ver meus projetos",
-    "contact": "Entrar em contato"
+    "contact": "Entrar em contato",
+    "resume": "Baixar currículo"
   },
   "Projects": {
     "title": "Meus projetos",
@@ -46,7 +47,8 @@
     "demoText": "Versão reduzida para testar aqui, com dados de exemplo.",
     "features": "O que ele faz",
     "repository": "Acessar repositório do projeto",
-    "repositoryShort": "Acessar repositório"
+    "repositoryShort": "Acessar repositório",
+    "howIBuilt": "Como eu fiz"
   },
   "About": {
     "title": "Sobre mim",
@@ -180,9 +182,11 @@
   },
   "Contact": {
     "title": "Vamos conversar?",
-    "description": "Estou aberto a novas ideias, projetos e oportunidades de colaboração.",
+    "description": "Me chama no WhatsApp ou por e-mail. Estou aberto a vagas, projetos e novas ideias.",
     "button": "Enviar e-mail",
-    "email": "E-mail"
+    "email": "E-mail",
+    "whatsapp": "Chamar no WhatsApp",
+    "whatsappMessage": "Olá, João! Vim pelo seu portfólio e gostaria de conversar com você."
   },
   "Footer": {
     "rights": "Todos os direitos reservados.",

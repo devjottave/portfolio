@@ -26,9 +26,10 @@
   "Hero": {
     "greeting": "Hi, I'm",
     "role": "Full Stack Developer",
-    "description": "I turn ideas into digital solutions, creating modern, functional and intuitive experiences.",
+    "description": "I build systems for problems I see up close. One of them cut a task from 15 to 5 minutes.",
     "projects": "See my projects",
-    "contact": "Get in touch"
+    "contact": "Get in touch",
+    "resume": "Download résumé (Portuguese)"
   },
   "Projects": {
     "title": "My projects",
@@ -46,7 +47,8 @@
     "demoText": "A smaller version you can try here, with sample data.",
     "features": "What it does",
     "repository": "Open project repository",
-    "repositoryShort": "Open repository"
+    "repositoryShort": "Open repository",
+    "howIBuilt": "How I built it"
   },
   "About": {
     "title": "About me",
@@ -180,9 +182,11 @@
   },
   "Contact": {
     "title": "Shall we talk?",
-    "description": "I'm open to new ideas, projects and opportunities to collaborate.",
+    "description": "Reach me on WhatsApp or by e-mail. I'm open to jobs, projects and new ideas.",
     "button": "Send e-mail",
-    "email": "E-mail"
+    "email": "E-mail",
+    "whatsapp": "Message me on WhatsApp",
+    "whatsappMessage": "Hi, João! I found you through your portfolio and I'd like to talk."
   },
   "Footer": {
     "rights": "All rights reserved.",
