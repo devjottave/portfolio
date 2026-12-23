@@ -186,6 +186,7 @@
     "button": "Enviar e-mail",
     "email": "E-mail",
     "whatsapp": "Chamar no WhatsApp",
+    "whatsappShort": "Enviar mensagem",
     "whatsappMessage": "Olá, João! Vim pelo seu portfólio e gostaria de conversar com você."
   },
   "Footer": {

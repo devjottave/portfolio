@@ -3,7 +3,6 @@ export const siteOwner = {
   fullName: "João Victor Peters Rodrigues",
   brand: ["dev", ".jotta"],
   email: "joao_vp_rodrigues@outlook.com",
-  whatsapp: { number: "5547984974465", label: "(47) 98497-4465" },
   resume: "/curriculo/Curriculo_Joao_Victor_Peters_Rodrigues.pdf",
 } as const;
 

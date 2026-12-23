@@ -186,6 +186,7 @@
     "button": "Send e-mail",
     "email": "E-mail",
     "whatsapp": "Message me on WhatsApp",
+    "whatsappShort": "Send a message",
     "whatsappMessage": "Hi, João! I found you through your portfolio and I'd like to talk."
   },
   "Footer": {

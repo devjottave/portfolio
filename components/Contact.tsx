@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { siteOwner, socialLinks } from "@/data/social-links";
 import { buttonClass } from "./Button";
 import { Icon } from "./Icon";
@@ -8,9 +8,9 @@ import { Reveal } from "./Reveal";
 export function Contact() {
   const t = useTranslations("Contact");
   const mailto = `mailto:${siteOwner.email}`;
-  const whatsapp = `https://wa.me/${siteOwner.whatsapp.number}?text=${encodeURIComponent(t("whatsappMessage"))}`;
+  const whatsapp = `/whatsapp?lang=${useLocale()}`;
   const links = [
-    { id: "whatsapp", label: "WhatsApp", handle: siteOwner.whatsapp.label, url: whatsapp },
+    { id: "whatsapp", label: "WhatsApp", handle: t("whatsappShort"), url: whatsapp },
     ...socialLinks,
   ] as const;
   const item = "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-background";
