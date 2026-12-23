@@ -2,7 +2,6 @@ export const siteOwner = {
   firstName: "João Victor",
   fullName: "João Victor Peters Rodrigues",
   brand: ["dev", ".jotta"],
-  email: "joao_vp_rodrigues@outlook.com",
   resume: "/curriculo/Curriculo_Joao_Victor_Peters_Rodrigues.pdf",
 } as const;
 

@@ -27,7 +27,7 @@ Depois, abrir http://localhost:3000.
 | Logotipos das habilidades | `public/icons` |
 | Experiência e formação | seção `Experience` em `messages` |
 | Currículo em PDF | `public/curriculo` |
-| Nome, e-mail, WhatsApp e redes sociais | `data/social-links.ts` |
+| Nome e redes sociais | `data/social-links.ts` |
 | Textos de cada idioma | `messages/pt.json`, `messages/en.json`, `messages/es.json` |
 | Cores dos temas | `app/globals.css` |
 

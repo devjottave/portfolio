@@ -186,6 +186,8 @@
     "button": "Enviar e-mail",
     "email": "E-mail",
     "whatsapp": "Chamar no WhatsApp",
+    "emailCopied": "E-mail copiado",
+    "emailSubject": "Contato pelo portfólio",
     "whatsappShort": "Enviar mensagem",
     "whatsappMessage": "Olá, João! Vim pelo seu portfólio e gostaria de conversar com você."
   },

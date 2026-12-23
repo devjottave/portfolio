@@ -186,6 +186,8 @@
     "button": "Enviar correo",
     "email": "Correo",
     "whatsapp": "Escribirme por WhatsApp",
+    "emailCopied": "Correo copiado",
+    "emailSubject": "Contacto desde tu portafolio",
     "whatsappShort": "Enviar mensaje",
     "whatsappMessage": "¡Hola, João! Vengo de tu portafolio y me gustaría hablar contigo."
   },

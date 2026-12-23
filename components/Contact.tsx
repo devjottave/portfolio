@@ -1,13 +1,13 @@
-import { Mail } from "lucide-react";
+import { Check, Mail } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { siteOwner, socialLinks } from "@/data/social-links";
+import { socialLinks } from "@/data/social-links";
 import { buttonClass } from "./Button";
+import { EmailButton } from "./EmailButton";
 import { Icon } from "./Icon";
 import { Reveal } from "./Reveal";
 
 export function Contact() {
   const t = useTranslations("Contact");
-  const mailto = `mailto:${siteOwner.email}`;
   const whatsapp = `/whatsapp?lang=${useLocale()}`;
   const links = [
     { id: "whatsapp", label: "WhatsApp", handle: t("whatsappShort"), url: whatsapp },
@@ -24,11 +24,11 @@ export function Contact() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row">
             <a href={whatsapp} target="_blank" rel="noreferrer" className={buttonClass()}><Icon name="whatsapp" className="size-5" />{t("whatsapp")}</a>
-            <a href={mailto} className={buttonClass("outline")}><Mail className="size-[18px]" aria-hidden />{t("button")}</a>
+            <EmailButton className={buttonClass("outline")} copied={<><Check className="size-[18px]" aria-hidden />{t("emailCopied")}</>}><Mail className="size-[18px]" aria-hidden />{t("button")}</EmailButton>
           </div>
         </div>
         <ul className="-mx-3 mt-8 grid gap-1 border-t pt-6 sm:grid-cols-2 lg:flex lg:justify-between">
-          <li><a href={mailto} className={item}><Mail className="size-5 shrink-0" aria-hidden /><span className="min-w-0"><span className="block text-sm text-subtle">{t("email")}</span><span className="block break-all font-medium lg:whitespace-nowrap">{siteOwner.email}</span></span></a></li>
+          <li><EmailButton className={`${item} w-full text-left`} copied={<><Mail className="size-5 shrink-0" aria-hidden /><span><span className="block text-sm text-subtle">{t("email")}</span><span className="block whitespace-nowrap font-medium">{t("emailCopied")}</span></span></>}><Mail className="size-5 shrink-0" aria-hidden /><span><span className="block text-sm text-subtle">{t("email")}</span><span className="block whitespace-nowrap font-medium">{t("whatsappShort")}</span></span></EmailButton></li>
           {links.map(({ id, label, handle, url }) => (
             <li key={id}><a href={url} target="_blank" rel="me noreferrer" className={item}><Icon name={id} className="size-5 shrink-0" /><span><span className="block text-sm text-subtle">{label}</span><span className="block whitespace-nowrap font-medium">{handle}</span></span></a></li>
           ))}
