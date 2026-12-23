@@ -1,0 +1,14 @@
+import { defineRouting } from "next-intl/routing";
+
+export const locales = ["pt", "en", "es"] as const;
+export type Locale = (typeof locales)[number];
+
+export const htmlLang: Record<Locale, string> = { pt: "pt-BR", en: "en", es: "es" };
+export const localeNames: Record<Locale, string> = { pt: "Português", en: "English", es: "Español" };
+
+export const routing = defineRouting({
+  locales,
+  defaultLocale: "pt",
+  localePrefix: "always",
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
+});

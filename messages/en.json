@@ -1,0 +1,211 @@
+{
+  "Metadata": {
+    "title": "João Victor | Full Stack Developer",
+    "description": "Portfolio of João Victor, developer of systems, automations and games. See the projects and try each one in the browser.",
+    "projects": "Projects"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skip": "Skip to content"
+  },
+  "Theme": {
+    "light": "Use light theme",
+    "dark": "Use dark theme"
+  },
+  "Language": {
+    "label": "Choose language"
+  },
+  "Hero": {
+    "greeting": "Hi, I'm",
+    "role": "Full Stack Developer",
+    "description": "I turn ideas into digital solutions, creating modern, functional and intuitive experiences.",
+    "projects": "See my projects",
+    "contact": "Get in touch"
+  },
+  "Projects": {
+    "title": "My projects",
+    "subtitle": "Take a look at some of my work.",
+    "all": "See all projects",
+    "view": "View project",
+    "private": "Private code",
+    "code": "See code on GitHub",
+    "back": "Back to projects",
+    "next": "Next project",
+    "status": "Status",
+    "before": "Before",
+    "after": "With the project",
+    "technologies": "Technologies",
+    "demo": "Demo",
+    "demoText": "A smaller version you can try here, with sample data."
+  },
+  "About": {
+    "title": "About me",
+    "heading": "Technology that solves everyday problems.",
+    "text": "I'm passionate about technology and development. I enjoy creating digital solutions that combine functionality, performance and a good user experience.",
+    "facts": [
+      {
+        "label": "Education",
+        "value": "Systems Analysis and Development, PUCPR",
+        "detail": "Expected to finish in the first half of 2027"
+      },
+      {
+        "label": "Experience",
+        "value": "Operations at a towing company",
+        "detail": "Routes and service calls, where the trip monitor was born"
+      },
+      {
+        "label": "Location",
+        "value": "Mafra, Santa Catarina",
+        "detail": "Brazil"
+      }
+    ]
+  },
+  "Skills": {
+    "title": "My skills",
+    "heading": "Technologies I use in my projects."
+  },
+  "Contact": {
+    "title": "Shall we talk?",
+    "description": "I'm open to new ideas, projects and opportunities to collaborate.",
+    "button": "Send e-mail",
+    "email": "E-mail"
+  },
+  "Footer": {
+    "rights": "All rights reserved.",
+    "social": "Social media"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "text": "The address may have changed or no longer exists.",
+    "back": "Back to home"
+  },
+  "Demos": {
+    "comum": {
+      "reiniciar": "Restart",
+      "ate": "to",
+      "frota": "truck"
+    },
+    "monitor": {
+      "origem": "From",
+      "destino": "To",
+      "frotaBase": "Truck and base",
+      "avisar": "Alert from",
+      "calculando": "Calculating…",
+      "registrar": "Log trip",
+      "alertas": "Alerts",
+      "vazio": "The alert shows up here when a trip goes over the limit.",
+      "divulgar": "Offer return trip",
+      "ignorar": "Ignore",
+      "ignorada": "Ignored",
+      "naBase": "Already ended at base",
+      "livre": "Free return to",
+      "recados": {
+        "ajuda": "Pick a route and log the trip.",
+        "igual": "Pick a destination different from the origin.",
+        "calculo": "Calculating the distance…",
+        "abaixo": "Below the limit. No alert sent.",
+        "passou": "Over the limit. Alert sent."
+      }
+    },
+    "gestao": {
+      "mesa": "Table 12",
+      "pergunta": "What will it be today?",
+      "tirar": "Remove",
+      "adicionar": "Add",
+      "enviar": "Send order with",
+      "item": "item",
+      "itens": "items",
+      "escolha": "Pick an item",
+      "Cozinha": "Kitchen",
+      "Bar": "Bar",
+      "entregue": "All delivered.",
+      "aguardando": "Waiting for orders.",
+      "pronto": "Ready",
+      "conta": "Table 12 bill",
+      "contaVazia": "The bill builds itself with each order.",
+      "taxa": "10% service charge",
+      "dividir": "Split between",
+      "pessoa": "person",
+      "pessoas": "people",
+      "cada": "each",
+      "paga": "Bill paid",
+      "espera": "Waiting for delivery",
+      "fechar": "Close the bill",
+      "cardapio": [
+        [
+          "Fried tilapia",
+          "fried tilapias"
+        ],
+        [
+          "French fries",
+          "french fries"
+        ],
+        [
+          "Orange juice",
+          "orange juices"
+        ],
+        [
+          "Sparkling water",
+          "sparkling waters"
+        ]
+      ]
+    },
+    "studio": {
+      "revisar": "Review the post",
+      "aprovado": "Approved",
+      "aprovar": "Approve for",
+      "outro": "See another",
+      "semana": "Week, always at 6 pm",
+      "livre": "Free",
+      "pagina": "Page",
+      "dias": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "antigo": "React tips",
+      "posts": [
+        {
+          "curto": "Git tips",
+          "paginas": [
+            "Git commands that save your day",
+            "git stash keeps what you haven't finished yet",
+            "git reset --soft HEAD~1 undoes the last commit without losing anything"
+          ],
+          "legenda": "That wrong commit, the branch switch halfway through. I picked what solves the most annoying cases."
+        },
+        {
+          "curto": "CSS tips",
+          "paginas": [
+            "Your CSS doesn't need so many media queries",
+            "clamp() keeps a size between a minimum and a maximum",
+            "auto-fit lets the grid decide how many columns fit"
+          ],
+          "legenda": "Two functions that let the layout adapt by itself, with less code to maintain."
+        }
+      ]
+    },
+    "jogo": {
+      "arena": "Tanktoons arena. Use W, A, S and D to drive and click to shoot.",
+      "foto": "Green Tanktoons tank with a star",
+      "erro": "Your browser could not open the 3D scene.",
+      "carregando": "Loading the tank…",
+      "fim": "Arena cleared. Nice aim!",
+      "caixotes": "Crates",
+      "de": "of",
+      "mouse": "W, A, S, D to drive, mouse to aim, click to shoot",
+      "toque": "Tap to aim and shoot"
+    }
+  }
+}

@@ -1,17 +1,10 @@
 # Portfólio de João Victor
 
-Site pessoal com quatro projetos para testar no navegador. Modo escuro e claro, em português, inglês e espanhol.
-
-- **Monitor de viagens:** calcula a rota, avisa quando a viagem é longa e mostra o retorno livre.
-- **Gestão para restaurante:** pedido pela mesa, cozinha, bar e caixa.
-- **Studio de conteúdo:** revisão e agendamento de publicações.
-- **Tanktoons:** jogo em construção na Unity, com o tanque inicial em 3D para dirigir e atirar.
-
-Todos os dados são inventados. As demonstrações não têm ligação com os sistemas reais.
+Site pessoal em português, inglês e espanhol, com tema claro e escuro. Cada projeto tem uma demonstração para testar no navegador, com dados de exemplo.
 
 ## Tecnologias
 
-Next.js, React, TypeScript, Three.js, Motion e CSS.
+Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, next-intl, next-themes, Lucide e Three.js.
 
 ## Rodar no computador
 
@@ -21,3 +14,18 @@ npm run dev
 ```
 
 Depois, abrir http://localhost:3000.
+
+## Onde editar
+
+| O que | Arquivo |
+| --- | --- |
+| Projetos (adicionar, editar, remover) | `data/projects.ts` |
+| Imagens dos projetos (1280 x 800) | `public/projects` |
+| Habilidades | `data/skills.ts` |
+| Nome, e-mail e redes sociais | `data/social-links.ts` |
+| Textos de cada idioma | `messages/pt.json`, `messages/en.json`, `messages/es.json` |
+| Cores dos temas | `app/globals.css` |
+
+Em cada projeto, `demoUrl` aceita uma página do site ou um endereço externo. Com `githubUrl: null`, o cartão mostra "Código privado".
+
+O endereço público usado nos metadados vem da Vercel. Para outro domínio, definir `NEXT_PUBLIC_SITE_URL`.

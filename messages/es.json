@@ -1,0 +1,211 @@
+{
+  "Metadata": {
+    "title": "João Victor | Desarrollador Full Stack",
+    "description": "Portafolio de João Victor, desarrollador de sistemas, automatizaciones y juegos. Mira los proyectos y prueba cada uno en el navegador.",
+    "projects": "Proyectos"
+  },
+  "Nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "skills": "Habilidades",
+    "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "skip": "Ir al contenido"
+  },
+  "Theme": {
+    "light": "Usar tema claro",
+    "dark": "Usar tema oscuro"
+  },
+  "Language": {
+    "label": "Elegir idioma"
+  },
+  "Hero": {
+    "greeting": "Hola, soy",
+    "role": "Desarrollador Full Stack",
+    "description": "Transformo ideas en soluciones digitales, creando experiencias modernas, funcionales e intuitivas.",
+    "projects": "Ver mis proyectos",
+    "contact": "Contactarme"
+  },
+  "Projects": {
+    "title": "Mis proyectos",
+    "subtitle": "Mira algunos de mis trabajos.",
+    "all": "Ver todos los proyectos",
+    "view": "Ver proyecto",
+    "private": "Código privado",
+    "code": "Ver código en GitHub",
+    "back": "Volver a los proyectos",
+    "next": "Siguiente proyecto",
+    "status": "Estado",
+    "before": "Antes",
+    "after": "Con el proyecto",
+    "technologies": "Tecnologías",
+    "demo": "Demostración",
+    "demoText": "Versión reducida para probar aquí, con datos de ejemplo."
+  },
+  "About": {
+    "title": "Sobre mí",
+    "heading": "Tecnología que resuelve problemas del día a día.",
+    "text": "Me apasionan la tecnología y el desarrollo. Me gusta crear soluciones digitales que combinan funcionalidad, rendimiento y una buena experiencia para el usuario.",
+    "facts": [
+      {
+        "label": "Formación",
+        "value": "Análisis y Desarrollo de Sistemas, PUCPR",
+        "detail": "Finalización prevista para el primer semestre de 2027"
+      },
+      {
+        "label": "Experiencia",
+        "value": "Operación en una empresa de grúas",
+        "detail": "Rutas y servicios, donde nació el monitor de viajes"
+      },
+      {
+        "label": "Ubicación",
+        "value": "Mafra, Santa Catarina",
+        "detail": "Brasil"
+      }
+    ]
+  },
+  "Skills": {
+    "title": "Mis habilidades",
+    "heading": "Tecnologías que uso en mis proyectos."
+  },
+  "Contact": {
+    "title": "¿Hablamos?",
+    "description": "Estoy abierto a nuevas ideas, proyectos y oportunidades de colaboración.",
+    "button": "Enviar correo",
+    "email": "Correo"
+  },
+  "Footer": {
+    "rights": "Todos los derechos reservados.",
+    "social": "Redes sociales"
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección pudo haber cambiado o ya no existe.",
+    "back": "Volver al inicio"
+  },
+  "Demos": {
+    "comum": {
+      "reiniciar": "Reiniciar",
+      "ate": "a",
+      "frota": "grúa"
+    },
+    "monitor": {
+      "origem": "Origen",
+      "destino": "Destino",
+      "frotaBase": "Grúa y base",
+      "avisar": "Avisar desde",
+      "calculando": "Calculando…",
+      "registrar": "Registrar viaje",
+      "alertas": "Alertas",
+      "vazio": "La alerta llega aquí cuando el viaje pasa del límite.",
+      "divulgar": "Ofrecer regreso",
+      "ignorar": "Ignorar",
+      "ignorada": "Ignorada",
+      "naBase": "Ya terminó en la base",
+      "livre": "Regreso libre a",
+      "recados": {
+        "ajuda": "Elige la ruta y registra el viaje.",
+        "igual": "Elige un destino diferente del origen.",
+        "calculo": "Calculando la distancia…",
+        "abaixo": "Por debajo del límite. Ninguna alerta enviada.",
+        "passou": "Pasó del límite. Alerta enviada."
+      }
+    },
+    "gestao": {
+      "mesa": "Mesa 12",
+      "pergunta": "¿Qué va a ser hoy?",
+      "tirar": "Quitar",
+      "adicionar": "Agregar",
+      "enviar": "Enviar pedido con",
+      "item": "ítem",
+      "itens": "ítems",
+      "escolha": "Elige un ítem",
+      "Cozinha": "Cocina",
+      "Bar": "Bar",
+      "entregue": "Todo entregado.",
+      "aguardando": "Esperando pedidos.",
+      "pronto": "Listo",
+      "conta": "Cuenta de la mesa 12",
+      "contaVazia": "La cuenta se arma sola con cada pedido.",
+      "taxa": "Servicio del 10%",
+      "dividir": "Dividir entre",
+      "pessoa": "persona",
+      "pessoas": "personas",
+      "cada": "para cada uno",
+      "paga": "Cuenta pagada",
+      "espera": "Esperando entrega",
+      "fechar": "Cerrar la cuenta",
+      "cardapio": [
+        [
+          "Tilapia frita",
+          "tilapias fritas"
+        ],
+        [
+          "Papas fritas",
+          "papas fritas"
+        ],
+        [
+          "Jugo de naranja",
+          "jugos de naranja"
+        ],
+        [
+          "Agua con gas",
+          "aguas con gas"
+        ]
+      ]
+    },
+    "studio": {
+      "revisar": "Revisar la publicación",
+      "aprovado": "Aprobado",
+      "aprovar": "Aprobar para",
+      "outro": "Ver otra",
+      "semana": "Semana, siempre a las 18h",
+      "livre": "Libre",
+      "pagina": "Página",
+      "dias": [
+        "Lun",
+        "Mar",
+        "Mié",
+        "Jue",
+        "Vie",
+        "Sáb",
+        "Dom"
+      ],
+      "antigo": "Consejos de React",
+      "posts": [
+        {
+          "curto": "Consejos de Git",
+          "paginas": [
+            "Comandos de Git que salvan tu día",
+            "git stash guarda lo que aún no terminaste",
+            "git reset --soft HEAD~1 deshace el último commit sin perder nada"
+          ],
+          "legenda": "Ese commit equivocado, el cambio de branch a mitad del trabajo. Reuní lo que resuelve los casos más molestos."
+        },
+        {
+          "curto": "Consejos de CSS",
+          "paginas": [
+            "Tu CSS no necesita tantas media queries",
+            "clamp() ajusta el tamaño entre un mínimo y un máximo",
+            "auto-fit deja que la cuadrícula decida cuántas columnas caben"
+          ],
+          "legenda": "Dos funciones que dejan que el diseño se adapte solo, con menos código que mantener."
+        }
+      ]
+    },
+    "jogo": {
+      "arena": "Arena de Tanktoons. Usa W, A, S y D para conducir y haz clic para disparar.",
+      "foto": "Tanque verde con estrella de Tanktoons",
+      "erro": "Tu navegador no pudo abrir la escena 3D.",
+      "carregando": "Cargando el tanque…",
+      "fim": "Arena limpia. ¡Buena puntería!",
+      "caixotes": "Cajas",
+      "de": "de",
+      "mouse": "W, A, S, D para conducir, ratón para apuntar, clic para disparar",
+      "toque": "Toca para apuntar y disparar"
+    }
+  }
+}

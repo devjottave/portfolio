@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "./demos.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --background-soft: #f8f8fa;
+  --surface: #ffffff;
+  --muted: #f1f1f5;
+  --muted-strong: #e2e2ea;
+  --foreground: #17171d;
+  --foreground-muted: #666670;
+  --border: #e5e5eb;
+  --accent: #8257f5;
+  --accent-strong: #6f42e8;
+  --accent-text: #6f42e8;
+  --accent-soft: #efeafe;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #111114;
+  --background-soft: #111114;
+  --surface: #17171c;
+  --muted: #19191f;
+  --muted-strong: #2a2a32;
+  --foreground: #f5f5f7;
+  --foreground-muted: #a1a1aa;
+  --border: #2a2a32;
+  --accent: #8257f5;
+  --accent-strong: #9470f8;
+  --accent-text: #a98cfa;
+  --accent-soft: #221b38;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-soft: var(--background-soft);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-foreground: var(--foreground);
+  --color-subtle: var(--foreground-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); overflow-x: clip; -webkit-font-smoothing: antialiased; transition: background-color .2s; }
+  h1, h2, h3 { text-wrap: balance; }
+  button { cursor: pointer; }
+  ::selection { background: var(--accent); color: #fff; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
