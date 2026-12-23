@@ -1,10 +1,10 @@
-import { AppWindow, BellRing, Gamepad2 } from "lucide-react";
+import { BellRing, Gamepad2, Globe, Smartphone } from "lucide-react";
 import { useMessages, useTranslations } from "next-intl";
 import type pt from "@/messages/pt.json";
 import { Reveal } from "./Reveal";
 import { SectionTitle } from "./SectionTitle";
 
-const serviceIcons = [AppWindow, BellRing, Gamepad2];
+const serviceIcons = [Globe, BellRing, Smartphone, Gamepad2];
 
 export function About() {
   const t = useTranslations("About");
@@ -26,7 +26,7 @@ export function About() {
             </dl>
           </div>
         </Reveal>
-        <Reveal className="mt-14 grid gap-x-10 gap-y-10 border-t pt-12 md:grid-cols-3">
+        <Reveal className="mt-14 grid gap-x-10 gap-y-10 border-t pt-12 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service, i) => {
             const ServiceIcon = serviceIcons[i];
             return (

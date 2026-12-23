@@ -35,8 +35,7 @@
     "subtitle": "Confira alguns dos meus trabalhos.",
     "all": "Ver todos os projetos",
     "view": "Ver projeto",
-    "private": "Código privado",
-    "code": "Ver código no GitHub",
+    "private": "Repositório privado",
     "back": "Voltar aos projetos",
     "next": "Próximo projeto",
     "status": "Situação",
@@ -45,14 +44,16 @@
     "technologies": "Tecnologias",
     "demo": "Demonstração",
     "demoText": "Versão reduzida para testar aqui, com dados de exemplo.",
-    "features": "O que ele faz"
+    "features": "O que ele faz",
+    "repository": "Acessar repositório do projeto",
+    "repositoryShort": "Acessar repositório"
   },
   "About": {
     "title": "Sobre mim",
     "heading": "Tecnologia que resolve problemas do dia a dia.",
     "text": [
-      "Sou apaixonado por tecnologia e desenvolvimento. Gosto de criar soluções digitais que combinam funcionalidade, desempenho e uma boa experiência para o usuário.",
-      "Trabalho na operação de uma empresa e estou na fase final da faculdade. Por isso, meus projetos costumam começar do mesmo jeito: vejo uma tarefa demorada na rotina de alguém, converso com quem faz e transformo aquilo em sistema."
+      "Sou desenvolvedor e gosto de resolver problemas de verdade. Meus projetos quase sempre nascem de algo que vi de perto: a conferência que tomava tempo no trabalho, o pedido que se perdia no papel, o frete calculado na mão.",
+      "Antes de abrir o editor, converso com quem faz a tarefa e entendo a rotina. Depois cuido do resto: banco de dados, telas, publicação e ajustes com quem usa. Já fiz sistemas web, extensão de navegador, programa para Windows, aplicativo Android e jogo 3D."
     ],
     "facts": [
       {
@@ -82,6 +83,10 @@
         "text": "Extensões de navegador, monitoramento e alertas que tiram o trabalho repetitivo da rotina."
       },
       {
+        "title": "Programas e aplicativos",
+        "text": "Programas para Windows em C# e aplicativos Android em Kotlin."
+      },
+      {
         "title": "Jogos",
         "text": "Programação e montagem de jogos 3D na Unity, com C#."
       }
@@ -109,8 +114,8 @@
       {
         "period": "Setembro de 2024 a abril de 2026",
         "title": "Auxiliar de estoque",
-        "place": "Empresa de distribuição",
-        "text": "Rotina de estoque, com recebimento, separação e expedição de mercadorias.",
+        "place": "Scherer S.A.",
+        "text": "Rotina de estoque em uma empresa de distribuição, com recebimento, separação e expedição de mercadorias.",
         "topics": [
           "Recebimento",
           "Separação",
@@ -120,7 +125,7 @@
       {
         "period": "Dezembro de 2023 a setembro de 2024",
         "title": "Operador de caixa e repositor",
-        "place": "Supermercado",
+        "place": "Davilla Supermercado",
         "text": "Atendimento ao público no caixa e reposição de produtos na loja.",
         "topics": [
           "Atendimento",
@@ -141,7 +146,7 @@
       {
         "period": "Janeiro a dezembro de 2021",
         "title": "Aprendiz de inspetor de qualidade",
-        "place": "Indústria de artefatos de madeira",
+        "place": "Colo Indústria e Comércio de Artefatos de Madeira",
         "text": "Primeiro emprego, na inspeção de qualidade, junto com o curso de Aprendizagem Industrial.",
         "topics": [
           "Inspeção de qualidade"
@@ -168,7 +173,7 @@
     "heading": "Tecnologias que uso nos meus projetos.",
     "groups": {
       "languages": "Linguagens",
-      "web": "Interfaces e web",
+      "web": "Web e aplicativos",
       "data": "Dados e publicação",
       "design": "Jogos e design"
     }
@@ -308,6 +313,72 @@
       "de": "de",
       "mouse": "W, A, S, D para dirigir, mouse para mirar, clique para atirar",
       "toque": "Toque para mirar e atirar"
+    },
+    "prismax": {
+      "estilo": "Estilo do sistema",
+      "cor": "Cor de destaque",
+      "escuro": "Tema escuro",
+      "transparente": "Barras transparentes",
+      "iniciar": "Menu iniciar",
+      "buscar": "Buscar",
+      "atividades": "Atividades",
+      "menus": [
+        "Arquivo",
+        "Editar",
+        "Exibir"
+      ],
+      "apps": [
+        "Arquivos",
+        "Navegador",
+        "Música",
+        "Fotos",
+        "Agenda",
+        "Ajustes"
+      ]
+    },
+    "frete": {
+      "saida": "De onde sai o veículo",
+      "coleta": "Onde busca a carga",
+      "entrega": "Onde entrega",
+      "porKm": "Valor por km (R$)",
+      "pedagio": "Pedágios (R$)",
+      "volta": "Incluir a volta até o ponto de saída",
+      "resumo": "Resumo do frete",
+      "distancia": "Distância total",
+      "rodagem": "Rodagem",
+      "pedagios": "Pedágios",
+      "total": "Valor do frete"
+    },
+    "truco": {
+      "nos": "Nós",
+      "eles": "Eles",
+      "tirar": "Tirar um ponto",
+      "somar": "Somar um ponto",
+      "regra": "Quem chegar a 12 vence.",
+      "venceu": "Vitória:",
+      "salvar": "Salvar partida",
+      "encerrar": "Encerrar partida",
+      "historico": "Histórico",
+      "vazio": "Nenhuma partida salva.",
+      "partida": "Partida",
+      "excluir": "Excluir partida"
+    },
+    "bar": {
+      "titulo": "Pratos do dia",
+      "novo": "Nome do prato",
+      "adicionar": "Adicionar prato",
+      "tirar": "Tirar",
+      "preco": "Preço da marmita (R$)",
+      "visual": "Visual da arte",
+      "hoje": "Cardápio de hoje",
+      "arte": "Marmita",
+      "pratos": [
+        "Arroz e feijão",
+        "Frango grelhado",
+        "Farofa",
+        "Salada verde",
+        "Batata frita"
+      ]
     }
   }
 }

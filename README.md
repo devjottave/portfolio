@@ -28,6 +28,6 @@ Depois, abrir http://localhost:3000.
 | Textos de cada idioma | `messages/pt.json`, `messages/en.json`, `messages/es.json` |
 | Cores dos temas | `app/globals.css` |
 
-Em cada projeto, `demoUrl` aceita uma página do site ou um endereço externo. Com `githubUrl: null`, o cartão mostra "Código privado".
+Em cada projeto, `demoUrl` aceita uma página do site ou um endereço externo. Com `githubUrl: null`, aparece "Repositório privado".
 
 O endereço público usado nos metadados vem da Vercel. Para outro domínio, definir `NEXT_PUBLIC_SITE_URL`.

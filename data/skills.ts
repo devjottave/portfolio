@@ -10,6 +10,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "JavaScript", icon: "javascript" },
       { name: "TypeScript", icon: "typescript" },
       { name: "C#", icon: "csharp" },
+      { name: "Kotlin", icon: "kotlin" },
     ],
   },
   {
@@ -19,6 +20,8 @@ export const skillGroups: SkillGroup[] = [
       { name: "Next.js", icon: "nextjs", mono: true },
       { name: "Tailwind CSS", icon: "tailwindcss" },
       { name: "Three.js", icon: "threejs", mono: true },
+      { name: ".NET", icon: "dotnet" },
+      { name: "Android", icon: "android" },
     ],
   },
   {
@@ -26,6 +29,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { name: "PostgreSQL", icon: "postgresql" },
       { name: "Supabase", icon: "supabase" },
+      { name: "Firebase", icon: "firebase" },
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github", mono: true },
       { name: "Vercel", icon: "vercel", mono: true },
@@ -44,5 +48,5 @@ export const skillGroups: SkillGroup[] = [
 
 export const skills = skillGroups.flatMap((group) => group.items);
 
-const outsidePuzzle = ["Vercel", "After Effects", "GitHub"];
+const outsidePuzzle = ["Vercel", "After Effects", "GitHub", "Illustrator", "Git", ".NET", "Android"];
 export const puzzleSkills = skills.filter(({ name }) => !outsidePuzzle.includes(name));

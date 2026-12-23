@@ -35,8 +35,7 @@
     "subtitle": "Take a look at some of my work.",
     "all": "See all projects",
     "view": "View project",
-    "private": "Private code",
-    "code": "See code on GitHub",
+    "private": "Private repository",
     "back": "Back to projects",
     "next": "Next project",
     "status": "Status",
@@ -45,14 +44,16 @@
     "technologies": "Technologies",
     "demo": "Demo",
     "demoText": "A smaller version you can try here, with sample data.",
-    "features": "What it does"
+    "features": "What it does",
+    "repository": "Open project repository",
+    "repositoryShort": "Open repository"
   },
   "About": {
     "title": "About me",
     "heading": "Technology that solves everyday problems.",
     "text": [
-      "I'm passionate about technology and development. I enjoy creating digital solutions that combine functionality, performance and a good user experience.",
-      "I work in a company's operations and I'm in the final stage of my degree. That's why my projects usually start the same way: I notice a slow task in someone's routine, talk to the people who do it and turn it into a system."
+      "I'm a developer who likes solving real problems. My projects almost always come from something I saw up close: the check that took too long at work, the order lost on paper, the freight price worked out by hand.",
+      "Before opening the editor, I talk to the people who do the task and learn the routine. Then I take care of the rest: database, screens, deployment and adjustments with the people using it. I've built web systems, a browser extension, a Windows program, an Android app and a 3D game."
     ],
     "facts": [
       {
@@ -82,6 +83,10 @@
         "text": "Browser extensions, monitoring and alerts that take repetitive work out of the routine."
       },
       {
+        "title": "Programs and apps",
+        "text": "Windows programs in C# and Android apps in Kotlin."
+      },
+      {
         "title": "Games",
         "text": "Programming and building 3D games in Unity, with C#."
       }
@@ -109,8 +114,8 @@
       {
         "period": "September 2024 to April 2026",
         "title": "Warehouse assistant",
-        "place": "Distribution company",
-        "text": "Warehouse routine, with receiving, picking and shipping of goods.",
+        "place": "Scherer S.A.",
+        "text": "Warehouse routine at a distribution company, with receiving, picking and shipping of goods.",
         "topics": [
           "Receiving",
           "Picking",
@@ -120,7 +125,7 @@
       {
         "period": "December 2023 to September 2024",
         "title": "Cashier and stock clerk",
-        "place": "Supermarket",
+        "place": "Davilla Supermercado",
         "text": "Serving customers at the checkout and restocking products in the store.",
         "topics": [
           "Customer service",
@@ -141,7 +146,7 @@
       {
         "period": "January to December 2021",
         "title": "Quality inspection apprentice",
-        "place": "Wood products industry",
+        "place": "Colo Indústria e Comércio de Artefatos de Madeira",
         "text": "First job, in quality inspection, alongside the Industrial Apprenticeship course.",
         "topics": [
           "Quality inspection"
@@ -168,7 +173,7 @@
     "heading": "Technologies I use in my projects.",
     "groups": {
       "languages": "Languages",
-      "web": "Interfaces and web",
+      "web": "Web and apps",
       "data": "Data and deployment",
       "design": "Games and design"
     }
@@ -308,6 +313,72 @@
       "de": "of",
       "mouse": "W, A, S, D to drive, mouse to aim, click to shoot",
       "toque": "Tap to aim and shoot"
+    },
+    "prismax": {
+      "estilo": "System style",
+      "cor": "Accent color",
+      "escuro": "Dark theme",
+      "transparente": "Transparent bars",
+      "iniciar": "Start menu",
+      "buscar": "Search",
+      "atividades": "Activities",
+      "menus": [
+        "File",
+        "Edit",
+        "View"
+      ],
+      "apps": [
+        "Files",
+        "Browser",
+        "Music",
+        "Photos",
+        "Calendar",
+        "Settings"
+      ]
+    },
+    "frete": {
+      "saida": "Where the vehicle leaves from",
+      "coleta": "Pickup location",
+      "entrega": "Delivery location",
+      "porKm": "Price per km (R$)",
+      "pedagio": "Tolls (R$)",
+      "volta": "Include the return to the starting point",
+      "resumo": "Freight summary",
+      "distancia": "Total distance",
+      "rodagem": "Mileage",
+      "pedagios": "Tolls",
+      "total": "Freight price"
+    },
+    "truco": {
+      "nos": "Us",
+      "eles": "Them",
+      "tirar": "Remove one point",
+      "somar": "Add one point",
+      "regra": "First to 12 wins.",
+      "venceu": "Winner:",
+      "salvar": "Save match",
+      "encerrar": "End match",
+      "historico": "History",
+      "vazio": "No saved matches.",
+      "partida": "Match",
+      "excluir": "Delete match"
+    },
+    "bar": {
+      "titulo": "Today's dishes",
+      "novo": "Dish name",
+      "adicionar": "Add dish",
+      "tirar": "Remove",
+      "preco": "Lunch box price (R$)",
+      "visual": "Artwork style",
+      "hoje": "Today's menu",
+      "arte": "Lunch box",
+      "pratos": [
+        "Rice and beans",
+        "Grilled chicken",
+        "Toasted cassava flour",
+        "Green salad",
+        "French fries"
+      ]
     }
   }
 }

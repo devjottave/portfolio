@@ -35,8 +35,7 @@
     "subtitle": "Mira algunos de mis trabajos.",
     "all": "Ver todos los proyectos",
     "view": "Ver proyecto",
-    "private": "Código privado",
-    "code": "Ver código en GitHub",
+    "private": "Repositorio privado",
     "back": "Volver a los proyectos",
     "next": "Siguiente proyecto",
     "status": "Estado",
@@ -45,14 +44,16 @@
     "technologies": "Tecnologías",
     "demo": "Demostración",
     "demoText": "Versión reducida para probar aquí, con datos de ejemplo.",
-    "features": "Qué hace"
+    "features": "Qué hace",
+    "repository": "Abrir el repositorio del proyecto",
+    "repositoryShort": "Abrir repositorio"
   },
   "About": {
     "title": "Sobre mí",
     "heading": "Tecnología que resuelve problemas del día a día.",
     "text": [
-      "Me apasionan la tecnología y el desarrollo. Me gusta crear soluciones digitales que combinan funcionalidad, rendimiento y una buena experiencia para el usuario.",
-      "Trabajo en la operación de una empresa y estoy en la fase final de la carrera. Por eso, mis proyectos suelen empezar igual: veo una tarea lenta en la rutina de alguien, converso con quien la hace y la convierto en un sistema."
+      "Soy desarrollador y me gusta resolver problemas de verdad. Mis proyectos casi siempre nacen de algo que vi de cerca: la revisión que tomaba tiempo en el trabajo, el pedido que se perdía en el papel, el flete calculado a mano.",
+      "Antes de abrir el editor, converso con quien hace la tarea y entiendo la rutina. Después me ocupo del resto: base de datos, pantallas, publicación y ajustes con quien lo usa. Ya hice sistemas web, una extensión de navegador, un programa para Windows, una aplicación Android y un juego 3D."
     ],
     "facts": [
       {
@@ -82,6 +83,10 @@
         "text": "Extensiones de navegador, monitoreo y alertas que quitan el trabajo repetitivo de la rutina."
       },
       {
+        "title": "Programas y aplicaciones",
+        "text": "Programas para Windows en C# y aplicaciones Android en Kotlin."
+      },
+      {
         "title": "Juegos",
         "text": "Programación y montaje de juegos 3D en Unity, con C#."
       }
@@ -109,8 +114,8 @@
       {
         "period": "Septiembre de 2024 a abril de 2026",
         "title": "Auxiliar de almacén",
-        "place": "Empresa de distribución",
-        "text": "Rutina de almacén, con recepción, preparación y envío de mercancías.",
+        "place": "Scherer S.A.",
+        "text": "Rutina de almacén en una empresa de distribución, con recepción, preparación y envío de mercancías.",
         "topics": [
           "Recepción",
           "Preparación",
@@ -120,7 +125,7 @@
       {
         "period": "Diciembre de 2023 a septiembre de 2024",
         "title": "Cajero y reponedor",
-        "place": "Supermercado",
+        "place": "Davilla Supermercado",
         "text": "Atención al público en la caja y reposición de productos en la tienda.",
         "topics": [
           "Atención",
@@ -141,7 +146,7 @@
       {
         "period": "Enero a diciembre de 2021",
         "title": "Aprendiz de inspector de calidad",
-        "place": "Industria de productos de madera",
+        "place": "Colo Indústria e Comércio de Artefatos de Madeira",
         "text": "Primer empleo, en la inspección de calidad, junto con el curso de Aprendizaje Industrial.",
         "topics": [
           "Inspección de calidad"
@@ -168,7 +173,7 @@
     "heading": "Tecnologías que uso en mis proyectos.",
     "groups": {
       "languages": "Lenguajes",
-      "web": "Interfaces y web",
+      "web": "Web y aplicaciones",
       "data": "Datos y publicación",
       "design": "Juegos y diseño"
     }
@@ -308,6 +313,72 @@
       "de": "de",
       "mouse": "W, A, S, D para conducir, ratón para apuntar, clic para disparar",
       "toque": "Toca para apuntar y disparar"
+    },
+    "prismax": {
+      "estilo": "Estilo del sistema",
+      "cor": "Color de acento",
+      "escuro": "Tema oscuro",
+      "transparente": "Barras transparentes",
+      "iniciar": "Menú de inicio",
+      "buscar": "Buscar",
+      "atividades": "Actividades",
+      "menus": [
+        "Archivo",
+        "Editar",
+        "Ver"
+      ],
+      "apps": [
+        "Archivos",
+        "Navegador",
+        "Música",
+        "Fotos",
+        "Agenda",
+        "Ajustes"
+      ]
+    },
+    "frete": {
+      "saida": "De dónde sale el vehículo",
+      "coleta": "Dónde recoge la carga",
+      "entrega": "Dónde entrega",
+      "porKm": "Valor por km (R$)",
+      "pedagio": "Peajes (R$)",
+      "volta": "Incluir el regreso al punto de salida",
+      "resumo": "Resumen del flete",
+      "distancia": "Distancia total",
+      "rodagem": "Recorrido",
+      "pedagios": "Peajes",
+      "total": "Valor del flete"
+    },
+    "truco": {
+      "nos": "Nosotros",
+      "eles": "Ellos",
+      "tirar": "Quitar un punto",
+      "somar": "Sumar un punto",
+      "regra": "Gana quien llegue a 12.",
+      "venceu": "Victoria:",
+      "salvar": "Guardar partida",
+      "encerrar": "Terminar partida",
+      "historico": "Historial",
+      "vazio": "Ninguna partida guardada.",
+      "partida": "Partida",
+      "excluir": "Eliminar partida"
+    },
+    "bar": {
+      "titulo": "Platos del día",
+      "novo": "Nombre del plato",
+      "adicionar": "Agregar plato",
+      "tirar": "Quitar",
+      "preco": "Precio de la vianda (R$)",
+      "visual": "Estilo del diseño",
+      "hoje": "Menú de hoy",
+      "arte": "Vianda",
+      "pratos": [
+        "Arroz y frijoles",
+        "Pollo a la plancha",
+        "Farofa",
+        "Ensalada verde",
+        "Papas fritas"
+      ]
     }
   }
 }

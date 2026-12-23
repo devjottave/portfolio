@@ -17,8 +17,8 @@ export function Projects() {
         </Link>
       </Reveal>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, i) => (
-          <Reveal key={project.id} delay={i * 0.08} className={project.featured ? undefined : "hidden md:block lg:hidden"}><ProjectCard project={project} /></Reveal>
+        {projects.filter((p) => p.featured).map((project, i) => (
+          <Reveal key={project.id} delay={(i % 3) * 0.08}><ProjectCard project={project} /></Reveal>
         ))}
       </div>
     </section>

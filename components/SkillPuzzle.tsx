@@ -92,9 +92,10 @@ export function SkillPuzzle({ className }: { className?: string }) {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   title={skill.name}
-                  className={cn("grid size-full cursor-pointer place-items-center rounded-2xl border bg-surface transition-colors duration-500", active && "border-accent bg-accent-soft")}
+                  className={cn("flex size-full cursor-pointer flex-col items-center justify-center gap-[9%] rounded-2xl border bg-surface transition-colors duration-500", active && "border-accent bg-accent-soft")}
                 >
-                  <SkillLogo skill={skill} className="size-[46%]" />
+                  <SkillLogo skill={skill} className="size-[42%]" />
+                  <span className="max-w-full truncate text-[10px] font-medium leading-none text-subtle sm:text-[11px] lg:text-xs">{skill.name}</span>
                 </motion.span>
               </motion.div>
             );

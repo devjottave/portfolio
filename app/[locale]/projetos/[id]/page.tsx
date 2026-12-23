@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ProjectDemo } from "@/components/demos/ProjectDemo";
-import { SourceLink } from "@/components/SourceLink";
+import { RepositoryButton } from "@/components/SourceLink";
 import { TechList } from "@/components/TechList";
 import { projects } from "@/data/projects";
 import { Link } from "@/i18n/navigation";
@@ -56,7 +56,9 @@ export default async function ProjectPage({ params }: Props) {
           <p className="mt-4 max-w-prose text-lg leading-relaxed text-subtle">{(project.details ?? project.description)[locale]}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             <TechList items={project.technologies} />
-            <SourceLink url={project.githubUrl} title={project.title[locale]} />
+          </div>
+          <div className="mt-6">
+            <RepositoryButton url={project.githubUrl} />
           </div>
         </div>
         <dl className="self-start">

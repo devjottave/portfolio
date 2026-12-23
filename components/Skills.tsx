@@ -14,10 +14,10 @@ export function Skills() {
           {skillGroups.map(({ id, items }) => (
             <Reveal key={id}>
               <h3 className="border-b pb-3 text-lg font-semibold tracking-tight">{t(`groups.${id}`)}</h3>
-              <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-7 sm:grid-cols-5">
+              <ul className="mt-6 grid grid-cols-3 gap-x-3 gap-y-7 sm:grid-cols-6">
                 {items.map((skill) => (
                   <li key={skill.name} className="group flex flex-col items-center gap-3 text-center text-sm font-medium">
-                    <span className="grid size-[76px] place-items-center rounded-2xl border bg-surface transition duration-300 group-hover:-translate-y-1 group-hover:border-accent/60">
+                    <span className="grid size-[72px] place-items-center rounded-2xl border bg-surface transition duration-300 group-hover:-translate-y-1 group-hover:border-accent/60">
                       <SkillLogo skill={skill} className="size-10" />
                     </span>
                     {skill.name}
