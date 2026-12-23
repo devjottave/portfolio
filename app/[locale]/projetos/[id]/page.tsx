@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -68,6 +68,17 @@ export default async function ProjectPage({ params }: Props) {
           ))}
         </dl>
       </header>
+
+      {project.features && (
+        <section className="mt-12 border-t pt-10">
+          <h2 className="text-xl font-semibold tracking-tight">{t("features")}</h2>
+          <ul className="mt-6 grid gap-x-16 gap-y-4 md:grid-cols-2">
+            {project.features[locale].map((feature) => (
+              <li key={feature} className="flex gap-3 leading-relaxed"><Check className="mt-1 size-[18px] shrink-0 text-accent-text" aria-hidden />{feature}</li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mt-12 border-t pt-10">
         <h2 className="text-xl font-semibold tracking-tight">{t("demo")}</h2>

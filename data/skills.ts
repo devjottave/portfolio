@@ -1,18 +1,48 @@
-import type { IconName } from "./icons";
+export type Skill = { name: string; icon: string; mono?: boolean };
+export type SkillGroup = { id: "languages" | "web" | "data" | "design"; items: Skill[] };
 
-export type Skill = { name: string; icon: IconName | "database" | "code"; color: string | null };
-
-export const skills: Skill[] = [
-  { name: "HTML", icon: "html", color: "#E34F26" },
-  { name: "CSS", icon: "css", color: "#8257F5" },
-  { name: "JavaScript", icon: "javascript", color: "#E8B90C" },
-  { name: "TypeScript", icon: "typescript", color: "#3178C6" },
-  { name: "React", icon: "react", color: "#17A8CC" },
-  { name: "Next.js", icon: "nextjs", color: null },
-  { name: "SQL", icon: "database", color: "#5B8DEF" },
-  { name: "Supabase", icon: "supabase", color: "#2FB67C" },
-  { name: "Git", icon: "git", color: "#F05032" },
-  { name: "C#", icon: "code", color: "#9B5FC0" },
-  { name: "Unity", icon: "unity", color: null },
-  { name: "Three.js", icon: "threejs", color: null },
+export const skillGroups: SkillGroup[] = [
+  {
+    id: "languages",
+    items: [
+      { name: "HTML", icon: "html" },
+      { name: "CSS", icon: "css" },
+      { name: "JavaScript", icon: "javascript" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "C#", icon: "csharp" },
+    ],
+  },
+  {
+    id: "web",
+    items: [
+      { name: "React", icon: "react" },
+      { name: "Next.js", icon: "nextjs", mono: true },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "Three.js", icon: "threejs", mono: true },
+    ],
+  },
+  {
+    id: "data",
+    items: [
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Supabase", icon: "supabase" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub", icon: "github", mono: true },
+      { name: "Vercel", icon: "vercel", mono: true },
+    ],
+  },
+  {
+    id: "design",
+    items: [
+      { name: "Unity", icon: "unity", mono: true },
+      { name: "Photoshop", icon: "photoshop" },
+      { name: "Illustrator", icon: "illustrator" },
+      { name: "After Effects", icon: "aftereffects" },
+    ],
+  },
 ];
+
+export const skills = skillGroups.flatMap((group) => group.items);
+
+const outsidePuzzle = ["Vercel", "After Effects", "GitHub"];
+export const puzzleSkills = skills.filter(({ name }) => !outsidePuzzle.includes(name));

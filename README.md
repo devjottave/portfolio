@@ -22,6 +22,8 @@ Depois, abrir http://localhost:3000.
 | Projetos (adicionar, editar, remover) | `data/projects.ts` |
 | Imagens dos projetos (1280 x 800) | `public/projects` |
 | Habilidades | `data/skills.ts` |
+| Logotipos das habilidades | `public/icons` |
+| Experiência e formação | seção `Experience` em `messages` |
 | Nome, e-mail e redes sociais | `data/social-links.ts` |
 | Textos de cada idioma | `messages/pt.json`, `messages/en.json`, `messages/es.json` |
 | Cores dos temas | `app/globals.css` |

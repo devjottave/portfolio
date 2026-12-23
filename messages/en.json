@@ -9,6 +9,7 @@
     "home": "Home",
     "about": "About",
     "projects": "Projects",
+    "experience": "Experience",
     "skills": "Skills",
     "contact": "Contact",
     "openMenu": "Open menu",
@@ -43,33 +44,134 @@
     "after": "With the project",
     "technologies": "Technologies",
     "demo": "Demo",
-    "demoText": "A smaller version you can try here, with sample data."
+    "demoText": "A smaller version you can try here, with sample data.",
+    "features": "What it does"
   },
   "About": {
     "title": "About me",
     "heading": "Technology that solves everyday problems.",
-    "text": "I'm passionate about technology and development. I enjoy creating digital solutions that combine functionality, performance and a good user experience.",
+    "text": [
+      "I'm passionate about technology and development. I enjoy creating digital solutions that combine functionality, performance and a good user experience.",
+      "I work in a company's operations and I'm in the final stage of my degree. That's why my projects usually start the same way: I notice a slow task in someone's routine, talk to the people who do it and turn it into a system."
+    ],
     "facts": [
       {
-        "label": "Education",
-        "value": "Systems Analysis and Development, PUCPR",
-        "detail": "Expected to finish in the first half of 2027"
-      },
-      {
-        "label": "Experience",
-        "value": "Operations at a towing company",
-        "detail": "Routes and service calls, where the trip monitor was born"
-      },
-      {
         "label": "Location",
-        "value": "Mafra, Santa Catarina",
-        "detail": "Brazil"
+        "value": "Mafra, Santa Catarina, Brazil"
+      },
+      {
+        "label": "Education",
+        "value": "Systems Analysis and Development, PUCPR"
+      },
+      {
+        "label": "Languages",
+        "value": "Native Portuguese, beginner English and Spanish"
+      },
+      {
+        "label": "Available for",
+        "value": "Tech jobs and website or system projects"
+      }
+    ],
+    "services": [
+      {
+        "title": "Web systems",
+        "text": "From talking to the client to the database and the screens, for computers and phones."
+      },
+      {
+        "title": "Automation",
+        "text": "Browser extensions, monitoring and alerts that take repetitive work out of the routine."
+      },
+      {
+        "title": "Games",
+        "text": "Programming and building 3D games in Unity, with C#."
+      }
+    ]
+  },
+  "Experience": {
+    "title": "My experience",
+    "heading": "From company routines to code.",
+    "work": "Work",
+    "education": "Education",
+    "jobs": [
+      {
+        "period": "August 2026 to present",
+        "title": "Administrative assistant",
+        "place": "Towing company",
+        "text": "I work in operations, in contact with customers, insurers and brokers. This is where I created the trip monitor, which cut a task from 15 to 5 minutes.",
+        "topics": [
+          "Service dispatch",
+          "Driver routes",
+          "Problem solving",
+          "Promotional artwork",
+          "Automation"
+        ]
+      },
+      {
+        "period": "September 2024 to April 2026",
+        "title": "Warehouse assistant",
+        "place": "Distribution company",
+        "text": "Warehouse routine, with receiving, picking and shipping of goods.",
+        "topics": [
+          "Receiving",
+          "Picking",
+          "Shipping"
+        ]
+      },
+      {
+        "period": "December 2023 to September 2024",
+        "title": "Cashier and stock clerk",
+        "place": "Supermarket",
+        "text": "Serving customers at the checkout and restocking products in the store.",
+        "topics": [
+          "Customer service",
+          "Checkout",
+          "Restocking"
+        ]
+      },
+      {
+        "period": "February 2022 to September 2023",
+        "title": "Intern",
+        "place": "Mafra City Hall",
+        "text": "Support for the management's administrative routines and the unit's other activities, over two periods.",
+        "topics": [
+          "Administrative routine",
+          "Management support"
+        ]
+      },
+      {
+        "period": "January to December 2021",
+        "title": "Quality inspection apprentice",
+        "place": "Wood products industry",
+        "text": "First job, in quality inspection, alongside the Industrial Apprenticeship course.",
+        "topics": [
+          "Quality inspection"
+        ]
+      }
+    ],
+    "studies": [
+      {
+        "period": "2024 to 2027",
+        "title": "Systems Analysis and Development",
+        "place": "PUCPR",
+        "text": "Degree in its final stage, expected to finish in the first half of 2027."
+      },
+      {
+        "period": "Completed in 2021",
+        "title": "Industrial Apprenticeship",
+        "place": "SENAI",
+        "text": "Professional training taken during the apprenticeship contract in industry."
       }
     ]
   },
   "Skills": {
     "title": "My skills",
-    "heading": "Technologies I use in my projects."
+    "heading": "Technologies I use in my projects.",
+    "groups": {
+      "languages": "Languages",
+      "web": "Interfaces and web",
+      "data": "Data and deployment",
+      "design": "Games and design"
+    }
   },
   "Contact": {
     "title": "Shall we talk?",

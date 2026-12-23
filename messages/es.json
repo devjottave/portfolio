@@ -9,6 +9,7 @@
     "home": "Inicio",
     "about": "Sobre mí",
     "projects": "Proyectos",
+    "experience": "Experiencia",
     "skills": "Habilidades",
     "contact": "Contacto",
     "openMenu": "Abrir menú",
@@ -43,33 +44,134 @@
     "after": "Con el proyecto",
     "technologies": "Tecnologías",
     "demo": "Demostración",
-    "demoText": "Versión reducida para probar aquí, con datos de ejemplo."
+    "demoText": "Versión reducida para probar aquí, con datos de ejemplo.",
+    "features": "Qué hace"
   },
   "About": {
     "title": "Sobre mí",
     "heading": "Tecnología que resuelve problemas del día a día.",
-    "text": "Me apasionan la tecnología y el desarrollo. Me gusta crear soluciones digitales que combinan funcionalidad, rendimiento y una buena experiencia para el usuario.",
+    "text": [
+      "Me apasionan la tecnología y el desarrollo. Me gusta crear soluciones digitales que combinan funcionalidad, rendimiento y una buena experiencia para el usuario.",
+      "Trabajo en la operación de una empresa y estoy en la fase final de la carrera. Por eso, mis proyectos suelen empezar igual: veo una tarea lenta en la rutina de alguien, converso con quien la hace y la convierto en un sistema."
+    ],
     "facts": [
       {
-        "label": "Formación",
-        "value": "Análisis y Desarrollo de Sistemas, PUCPR",
-        "detail": "Finalización prevista para el primer semestre de 2027"
-      },
-      {
-        "label": "Experiencia",
-        "value": "Operación en una empresa de grúas",
-        "detail": "Rutas y servicios, donde nació el monitor de viajes"
-      },
-      {
         "label": "Ubicación",
-        "value": "Mafra, Santa Catarina",
-        "detail": "Brasil"
+        "value": "Mafra, Santa Catarina, Brasil"
+      },
+      {
+        "label": "Formación",
+        "value": "Análisis y Desarrollo de Sistemas, PUCPR"
+      },
+      {
+        "label": "Idiomas",
+        "value": "Portugués nativo, inglés y español iniciales"
+      },
+      {
+        "label": "Disponible para",
+        "value": "Trabajo en TI y proyectos de sitios y sistemas"
+      }
+    ],
+    "services": [
+      {
+        "title": "Sistemas web",
+        "text": "De la conversación con el cliente a la base de datos y las pantallas, para computadora y móvil."
+      },
+      {
+        "title": "Automatizaciones",
+        "text": "Extensiones de navegador, monitoreo y alertas que quitan el trabajo repetitivo de la rutina."
+      },
+      {
+        "title": "Juegos",
+        "text": "Programación y montaje de juegos 3D en Unity, con C#."
+      }
+    ]
+  },
+  "Experience": {
+    "title": "Mi experiencia",
+    "heading": "De la rutina de las empresas al código.",
+    "work": "Trabajo",
+    "education": "Formación",
+    "jobs": [
+      {
+        "period": "Agosto de 2026 hasta hoy",
+        "title": "Auxiliar administrativo",
+        "place": "Empresa de grúas",
+        "text": "Trabajo en la operación, en contacto con clientes, aseguradoras y corredores. Aquí creé el monitor de viajes, que redujo una tarea de 15 a 5 minutos.",
+        "topics": [
+          "Despacho de servicios",
+          "Rutas de los conductores",
+          "Solución de imprevistos",
+          "Diseños de divulgación",
+          "Automatización"
+        ]
+      },
+      {
+        "period": "Septiembre de 2024 a abril de 2026",
+        "title": "Auxiliar de almacén",
+        "place": "Empresa de distribución",
+        "text": "Rutina de almacén, con recepción, preparación y envío de mercancías.",
+        "topics": [
+          "Recepción",
+          "Preparación",
+          "Envío"
+        ]
+      },
+      {
+        "period": "Diciembre de 2023 a septiembre de 2024",
+        "title": "Cajero y reponedor",
+        "place": "Supermercado",
+        "text": "Atención al público en la caja y reposición de productos en la tienda.",
+        "topics": [
+          "Atención",
+          "Caja",
+          "Reposición"
+        ]
+      },
+      {
+        "period": "Febrero de 2022 a septiembre de 2023",
+        "title": "Practicante",
+        "place": "Municipalidad de Mafra",
+        "text": "Apoyo a las rutinas administrativas de la dirección y a las demás actividades de la unidad, en dos períodos.",
+        "topics": [
+          "Rutina administrativa",
+          "Apoyo a la dirección"
+        ]
+      },
+      {
+        "period": "Enero a diciembre de 2021",
+        "title": "Aprendiz de inspector de calidad",
+        "place": "Industria de productos de madera",
+        "text": "Primer empleo, en la inspección de calidad, junto con el curso de Aprendizaje Industrial.",
+        "topics": [
+          "Inspección de calidad"
+        ]
+      }
+    ],
+    "studies": [
+      {
+        "period": "2024 a 2027",
+        "title": "Análisis y Desarrollo de Sistemas",
+        "place": "PUCPR",
+        "text": "Carrera en fase final, con finalización prevista para el primer semestre de 2027."
+      },
+      {
+        "period": "Finalizado en 2021",
+        "title": "Aprendizaje Industrial",
+        "place": "SENAI",
+        "text": "Formación profesional realizada durante el contrato de aprendiz en la industria."
       }
     ]
   },
   "Skills": {
     "title": "Mis habilidades",
-    "heading": "Tecnologías que uso en mis proyectos."
+    "heading": "Tecnologías que uso en mis proyectos.",
+    "groups": {
+      "languages": "Lenguajes",
+      "web": "Interfaces y web",
+      "data": "Datos y publicación",
+      "design": "Juegos y diseño"
+    }
   },
   "Contact": {
     "title": "¿Hablamos?",

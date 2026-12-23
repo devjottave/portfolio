@@ -14,6 +14,7 @@ const sections = [
   { id: "inicio", key: "home" },
   { id: "sobre", key: "about" },
   { id: "projetos", key: "projects" },
+  { id: "experiencia", key: "experience" },
   { id: "habilidades", key: "skills" },
   { id: "contato", key: "contact" },
 ] as const;
@@ -68,7 +69,7 @@ export function Header() {
       <div className="container-page flex h-[72px] items-center gap-2">
         <Logo />
         <nav aria-label={t("label")} className="mx-auto hidden lg:block">
-          <ul className="flex gap-9">
+          <ul className="flex gap-7 xl:gap-9">
             {sections.map(({ id, key }) => (
               <li key={id}>
                 <Link href={id === "inicio" ? "/" : `/#${id}`} aria-current={active === id ? "location" : undefined} className={cn("relative block py-3 text-[15px] font-medium transition-colors hover:text-accent-text", active === id && "text-accent-text")}>
