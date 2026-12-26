@@ -329,6 +329,11 @@
       "iniciar": "Menu iniciar",
       "buscar": "Buscar",
       "atividades": "Atividades",
+      "widgets": "Widgets",
+      "widgetHora": "Widget de relógio",
+      "widgetVideo": "Vídeo",
+      "tocar": "Tocar",
+      "pausar": "Pausar",
       "menus": [
         "Arquivo",
         "Editar",
