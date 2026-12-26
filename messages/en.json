@@ -329,6 +329,11 @@
       "iniciar": "Start menu",
       "buscar": "Search",
       "atividades": "Activities",
+      "widgets": "Widgets",
+      "widgetHora": "Clock widget",
+      "widgetVideo": "Video",
+      "tocar": "Play",
+      "pausar": "Pause",
       "menus": [
         "File",
         "Edit",
